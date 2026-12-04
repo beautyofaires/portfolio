@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chiatso Huang (Lucy) | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; background: #faf8f6; color: #2d2a2e; line-height: 1.7; }
+    header { background: #fff; border-bottom: 1px solid #eae3e4; position: sticky; top: 0; z-index: 100; }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.4rem; font-weight: 700; color: #2d2a2e; text-decoration: none; }
+    .brand span { color: #c86d7a; }
+    .menu { display: flex; align-items: center; gap: 1.5rem; }
+    .menu a { text-decoration: none; color: #2d2a2e; font-weight: 500; }
+    .lang-switch { background: #c86d7a; color: #fff; border: none; padding: 0.45rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#about" class="brand">beauty<span>of</span>aries</a>
+      <nav class="menu">
+        <a href="#about" data-en="About">關於我</a>
+        <a href="#portfolio" data-en="Portfolio">作品集</a>
+        <a href="#contact" data-en="Contact">聯絡方式</a>
+        <button type="button" class="lang-switch" id="langBtn">English</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+
+    <section id="about" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; align-items: start; margin-bottom: 4.5rem; scroll-margin-top: 85px;">
+       <div style="text-align: center; padding-top: 8.5rem;">
+        <img src="me.jpg" alt="Lucy Huang" onerror="if(this.src.endsWith('me.jpg')){this.src='me.png';}else{this.src='https://placehold.co';}" style="width: 230px; height: 230px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 6px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.06); background: #f3e6e8;">
+      </div>
+
+      <div style="grid-column: span 2;">
+        <span data-en="Multimedia Designer & UI/UX Developer" style="display: inline-block; background: #f3e6e8; color: #c86d7a; padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.8rem;">多媒體設計師 & UI/UX 開發者</span>
+        <h1 data-en="Hi, I'm Chiatso Huang (Lucy)" style="font-size: 2.1rem; margin-bottom: 1rem; line-height: 1.3;">你好，我是黃家佐 (Lucy)</h1>
+
+        <p data-en="I graduated from DeVry University with a Bachelor's degree in Multimedia Design and Development, building a strong foundation in visual arts, web design, and game development." style="color: #5a555c; margin-bottom: 1rem;">
+          畢業於美國 DeVry University 多媒體設計與開發系（學士學位），具備紮實的視覺藝術、網站設計與遊戲開發基礎。我堅信設計不僅停留在美學層面，更是有效傳達訊息、解決實際問題的溝通橋樑。
+        </p>
+
+        <p data-en="During my exchange year at National Chengchi University in Taiwan, I collaborated with multicultural teams on real-world web and game projects. Now I am ready to bring fresh creativity to modern digital teams." style="color: #5a555c; margin-bottom: 1.5rem;">
+          大學期間曾赴台灣政治大學擔任交換學生，與來自各國的團隊協作完成網站與遊戲專案，培養了多元創新的設計思維。在投入家庭生活期間，我依然利用空閒時間參與線上研討會、自學最新設計工具與前端技術，現已準備好重返職場，為企業打造兼具美感與流暢體驗的數位產品。
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 12px; padding: 1.1rem;">
+            <h3 data-en="🎓 Global Design Education" style="color: #c86d7a; font-size: 0.98rem; margin-bottom: 0.3rem;">🎓 國際設計與跨文化背景</h3>
+            <p data-en="B.S. in Multimedia Design from DeVry University & exchange at NCCU, thriving in diverse creative environments." style="color: #6e6870; font-size: 0.86rem;">美國 DeVry 大學多媒體設計學士，並赴台灣政治大學交換學習，擅長在多元文化環境中激發創意。</p>
+          </div>
+          <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 12px; padding: 1.1rem;">
+            <h3 data-en="💻 Design & Front-End Hybrid" style="color: #c86d7a; font-size: 0.98rem; margin-bottom: 0.3rem;">💻 視覺與前端雙棲技術</h3>
+            <p data-en="Proficient in Adobe Creative Suite and UI/UX, paired with hands-on HTML/CSS, JavaScript, and Unity skills." style="color: #6e6870; font-size: 0.86rem;">熟悉 Adobe 設計軟體與 UI/UX 規劃，同時具備 HTML/CSS、JavaScript 與 Unity 互動開發能力。</p>
+          </div>
+          <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 12px; padding: 1.1rem;">
+            <h3 data-en="🤝 Cross-Team Collaboration" style="color: #c86d7a; font-size: 0.98rem; margin-bottom: 0.3rem;">🤝 跨部門溝通與轉譯力</h3>
+            <p data-en="Skilled at translating complex design concepts to developers and marketers to meet business goals." style="color: #6e6870; font-size: 0.86rem;">能將抽象的設計概念清晰傳達給工程師與行銷團隊，兼顧商業目標與最佳使用者體驗。</p>
+          </div>
+          <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 12px; padding: 1.1rem;">
+            <h3 data-en="🚀 Continuous Growth & Agility" style="color: #c86d7a; font-size: 0.98rem; margin-bottom: 0.3rem;">🚀 持續學習與高適應力</h3>
+            <p data-en="Actively engaged in design communities and webinars to stay ahead of trends and adapt quickly to challenges." style="color: #6e6870; font-size: 0.86rem;">積極參與設計社群與線上研討會，掌握最新數位設計趨勢，能針對變動需求快速提出創意方案。</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem;">
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">UI / UX Design</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">HTML5 / CSS3</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">JavaScript</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">Bootstrap (RWD)</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">Adobe Creative Suite</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">Unity & Game Design</span>
+          <span style="background: #fff; border: 1px solid #eae3e4; padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.85rem;">WordPress</span>
+        </div>
+   <section id="portfolio" style="padding-top: 3rem; border-top: 1px solid #eae3e4; scroll-margin-top: 85px;">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <h2 data-en="Featured Portfolio" style="font-size: 2rem; margin-bottom: 0.5rem;">精選作品集</h2>
+        <p data-en="Showcasing responsive web design, pure CSS styling, interactive games, and digital platforms" style="color: #6e6870;">涵蓋響應式網站設計、純 CSS 切版、互動小遊戲與內容平台建置</p>
+      </div>
+
+       <!-- 作品 1：WordPress 個人品牌與設計日誌 -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem;">
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #e5989b, #b5838d); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">WordPress 個人品牌網站</div>
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="September 2015 – Present" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2015 年 9 月 – 至今</div>
+            <h3 data-en="WordPress Creative Journal & Portfolio" style="font-size: 1.2rem; margin-bottom: 0.6rem;">WordPress 個人品牌與設計日誌</h3>
+            <p data-en="My first blog-style website built to document my design journey, creative journal entries, and web development milestones." style="color: #6e6870; font-size: 0.92rem; margin-bottom: 1.2rem; flex-grow: 1;">首次嘗試建置的部落格型態網站，整合個人設計日誌、學習歷程與作品展示，建立專屬的個人品牌視覺風格。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;"><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">WordPress</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Content Strategy</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Web Design</span></div>
+            <a href="https://beautyofaries.wordpress.com/" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
+          </div>
+        </div>
+<!-- 作品 2：Bootstrap 響應式個人網站 -->
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #6d6875, #9b89b3); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">Bootstrap 響應式網站</div>
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="February 2016" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2016 年 2 月</div>
+            <h3 data-en="The Life of Lucy (Bootstrap RWD)" style="font-size: 1.2rem; margin-bottom: 0.6rem;">Bootstrap 響應式個人網站</h3>
+            完全支援多裝置自適應的響應式網站（RWD）。基於 Bootstrap 框架進行客製化樣式修改，打造專屬的視覺與排版設計。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;"><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Bootstrap</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Responsive Design</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">HTML / CSS</span></div>
+            <a href="http://rvccmccs01.raritanval.edu/~chua4592/project01/index.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
+          </div>
+        </div>
+
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #fffafb 0%, #f3e6e8 100%); border-bottom: 1px solid #eae3e4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;">
+            <div style="font-size: 2.2rem; letter-spacing: 6px;">⭐🐍✨</div>
+            <div style="color: #c86d7a; font-weight: 700; font-size: 1.05rem;">★ 玫瑰星願貪食蛇 ★</div>
+            <div style="color: #6e6870; font-size: 0.78rem;">HTML5 Canvas Interactive Game</div>
+          </div>
+
+ <!-- 作品 3：玫瑰星願貪食蛇（AI 協作重製版） -->
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="2016 Flash Original · 2026 AI Rebuild" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2016 Flash 原作 · 2026 AI 協作重製</div>
+            <h3 data-en="Rose Star Snake (AI-Assisted Rebuild)" style="font-size: 1.2rem; margin-bottom: 0.6rem;">玫瑰星願貪食蛇（AI 協作重製版）</h3>
+            <p data-en="Originally built as an interactive game using Adobe Flash and ActionScript. With Flash now deprecated, I combined my core game logic experience with modern AI-assisted development to rebuild this classic into a responsive HTML5 web game." style="color: #6e6870; font-size: 0.92rem; margin-bottom: 1.2rem; flex-grow: 1;">早期曾使用 Adobe Flash 與 ActionScript 獨立開發互動遊戲；隨著 Flash 技術走入歷史，我結合自身遊戲邏輯設計經驗與最新 AI 輔助開發技術，將經典貪食蛇重構為支援全裝置的現代 HTML5 網頁遊戲。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;"><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">AI Co-Creation</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">HTML5 / JS</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Game Logic</span></div>
+            <a href="snake.html" target="_blank" data-en="Play Live Demo →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">立即試玩新版遊戲 →</a>
+          </div>
+        </div>
+
+<!-- 作品 4：純 CSS 視覺與版面重設計 (CSS Zen Garden) -->        
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #d4a373, #bc8a5f); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">CSS Zen Garden 概念切版</div>
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="February 2016" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2016 年 2 月</div>
+            <h3 data-en="Pure CSS Zen Garden Redesign" style="font-size: 1.2rem; margin-bottom: 0.6rem;">純 CSS 視覺與版面重設計</h3>
+            <p data-en="A web styling project crafted entirely with CSS, demonstrating precision in visual hierarchy, typography, and layout positioning." style="color: #6e6870; font-size: 0.92rem; margin-bottom: 1.2rem; flex-grow: 1;">挑戰不更動 HTML 結構，完全透過手寫 CSS 樣式表進行頁面定位、色彩搭配與藝術化排版，展現對網頁樣式的精準掌控。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;"><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Pure CSS</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Visual Styling</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Layout</span></div>
+            <a href="css-zen.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
+          </div>
+        </div>
+
+ <!-- 作品 5：第一個手刻網頁作品 (Pinkly Lucy's Secret Land) -->
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #8e9aaf, #cbc0d3); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">Pinkly Lucy's Secret Land</div>
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="Early 2016" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2016 年初</div>
+            <h3 data-en="Pinkly Lucy's Secret Land (First Site)" style="font-size: 1.2rem; margin-bottom: 0.6rem;">第一個手刻網頁作品</h3>
+            <p data-en="My very first hand-coded website practicing CSS floats, navigation bars, and Adobe Photoshop assets—the milestone that sparked my passion for web design." style="color: #6e6870; font-size: 0.92rem; margin-bottom: 1.2rem; flex-grow: 1;">網頁設計生涯的起點，從零開始練習 CSS 浮動定位、導覽列建置與 Photoshop 切圖，奠定了持續精進前端與設計的基礎。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;"><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">HTML</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">CSS Float</span><span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Photoshop</span></div>
+            <a href="pinkly-lucy.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- 頁尾聯絡方式 (Contact) -->
+  <footer id="contact" style="background: #fff; border-top: 1px solid #eae3e4; padding: 3.5rem 1.5rem; text-align: center; margin-top: 4rem; scroll-margin-top: 85px;">
+    <h2 data-en="Get in Touch" style="font-size: 1.8rem; margin-bottom: 0.5rem;">保持聯繫</h2>
+    <p data-en="Open to web design, UI/UX opportunities, and creative collaborations" style="color: #6e6870; margin-bottom: 1.5rem;">歡迎任何網站設計、UI/UX 專案合作或工作機會洽談</p>
+    <div style="display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2rem; flex-wrap: wrap;">
+      <a href="https://beautyofaries.wordpress.com/" target="_blank" rel="noopener" style="text-decoration: none; color: #2d2a2e; background: #faf8f6; border: 1px solid #eae3e4; padding: 0.5rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500;">WordPress</a>
+      <a href="https://www.facebook.com/beautyaries/" target="_blank" rel="noopener" style="text-decoration: none; color: #2d2a2e; background: #faf8f6; border: 1px solid #eae3e4; padding: 0.5rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500;">Facebook</a>
+      <a href="https://www.linkedin.com/in/lucy-huang-7a363210a" target="_blank" rel="noopener" style="text-decoration: none; color: #2d2a2e; background: #faf8f6; border: 1px solid #eae3e4; padding: 0.5rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500;">LinkedIn</a>
+      <a href="https://www.youtube.com/@lucygamma" target="_blank" rel="noopener" style="text-decoration: none; color: #2d2a2e; background: #faf8f6; border: 1px solid #eae3e4; padding: 0.5rem 1.2rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500;">YouTube</a>
+    </div>
+    <p style="color: #888; font-size: 0.85rem;">© 2026 Chiatso Huang (Lucy) · beautyofaries. All Rights Reserved.</p>
+  </footer>
+
+  <!-- 雙語切換 JavaScript 程式碼 -->
+  <script>
+    var isEn = false;
+    document.getElementById('langBtn').onclick = function() {
+      isEn = !isEn;
+      var items = document.querySelectorAll('[data-en]');
+      for (var i = 0; i < items.length; i++) {
+        if (!items[i].getAttribute('data-zh')) {
+          items[i].setAttribute('data-zh', items[i].textContent);
+        }
+        items[i].textContent = isEn ? items[i].getAttribute('data-en') : items[i].getAttribute('data-zh');
+      }
+      this.textContent = isEn ? '中文' : 'English';
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Zen Garden: The Beauty of CSS Design | Redesigned by Lucy Huang</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #f3e6e8 50%, #ebedee 100%);
+      color: #2d2a2e;
+      line-height: 1.8;
+      padding: 2rem 1rem;
+    }
+    .page-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(200, 109, 122, 0.12);
+      overflow: hidden;
+      border: 1px solid #ffffff;
+    }
+    header[role="banner"] {
+      background: linear-gradient(120deg, #c86d7a 0%, #9b6b78 100%);
+      color: #ffffff;
+      padding: 4.5rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    header[role="banner"] h1 {
+      font-size: 3rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    header[role="banner"] h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+      opacity: 0.9;
+    }
+    .content-layout {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr;
+      gap: 3rem;
+      padding: 3.5rem 3rem;
+    }
+    .main h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #c86d7a;
+      font-size: 1.35rem;
+      margin: 2rem 0 0.8rem;
+      border-left: 4px solid #c86d7a;
+      padding-left: 0.8rem;
+    }
+    .main p, .summary p {
+      margin-bottom: 1.2rem;
+      color: #4a454c;
+      font-size: 1.02rem;
+    }
+    .summary {
+      background: #faf6f7;
+      padding: 1.8rem;
+      border-radius: 16px;
+      border: 1px dashed #d8a7b1;
+      margin-bottom: 2rem;
+    }
+    .sidebar {
+      background: #faf8f6;
+      padding: 2rem 1.5rem;
+      border-radius: 18px;
+      border: 1px solid #eae3e4;
+      height: fit-content;
+    }
+    .sidebar h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #2d2a2e;
+      margin: 1.5rem 0 0.8rem;
+      border-bottom: 1px solid #eae3e4;
+      padding-bottom: 0.4rem;
+    }
+    .sidebar ul { list-style: none; }
+    .sidebar li {
+      padding: 0.45rem 0;
+      border-bottom: 1px dotted #e0d8da;
+      font-size: 0.9rem;
+    }
+    .sidebar a { color: #c86d7a; text-decoration: none; font-weight: 600; }
+    .sidebar a:hover { text-decoration: underline; }
+    footer {
+      background: #2d2a2e;
+      color: #ffffff;
+      text-align: center;
+      padding: 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+    }
+    footer a { color: #f3c6cd; margin: 0 0.8rem; text-decoration: none; }
+    @media (max-width: 768px) {
+      .content-layout { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      header[role="banner"] h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+    <div class="page-wrapper">
+  <header role="banner">
+    <h1>CSS Zen Garden</h1>
+    <h2>The Beauty of CSS Design</h2>
+  </header>
+  <div class="content-layout">
+    <div class="main">
+      <div class="summary">
+        <p>A demonstration of what can be accomplished through CSS-based design. Select any style sheet from the list to load it into this page.</p>
+      </div>
+  <h3>The Road to Enlightenment &amp; Beyond</h3>
+      <p>This section outlines the transition from legacy browser relics to modern web standards, highlighting the core philosophy and goals of the CSS Zen Garden project.</p>
+    </div>
+     <aside class="sidebar">
+      <h3>Select a Design</h3>
+      <ul>
+        <li><a href="#">Mid Century Modern</a> by Andrew Lohman</li>
+        <li><a href="#">Garments</a> by Dan Mall</li>
+        <li><a href="#">Rose Editorial (2026 Rebuild)</a> by Lucy Huang</li>
+      </ul>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="index.html">← Back to Lucy's Portfolio</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <p>CSS Zen Garden Redesign · Crafted with Pure CSS by Chiatso Huang (Lucy) · <a href="index.html">Return to Portfolio</a></p>
+  </footer>
+</div>
+</body>
+</html>
