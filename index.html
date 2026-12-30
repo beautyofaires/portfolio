@@ -16,6 +16,10 @@
     .menu a { text-decoration: none; color: #2d2a2e; font-weight: 500; }
     .lang-switch { background: #c86d7a; color: #fff; border: none; padding: 0.45rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    @media (max-width: 720px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -34,7 +38,7 @@
 
     <section id="about" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; align-items: start; margin-bottom: 4.5rem; scroll-margin-top: 85px;">
        <div style="text-align: center; padding-top: 8.5rem;">
-        <img src="me.jpg" alt="Lucy Huang" onerror="if(this.src.endsWith('me.jpg')){this.src='me.png';}else{this.src='https://placehold.co';}" style="width: 230px; height: 230px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 6px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.06); background: #f3e6e8;">
+        <img src="me.jpg" alt="Lucy Huang" onerror="if(this.src.endsWith('me.jpg')){this.src='me.png';}else{this.src='https://placehold.co/230x230';}" style="width: 230px; height: 230px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 6px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.06); background: #f3e6e8;">
       </div>
 
       <div style="grid-column: span 2;">
@@ -86,7 +90,7 @@
         <p data-en="Showcasing responsive web design, pure CSS styling, interactive games, and digital platforms" style="color: #6e6870;">涵蓋響應式網站設計、純 CSS 切版、互動小遊戲與內容平台建置</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem;">
+      <div class="portfolio-grid">
         <!-- 作品 1：WordPress 個人品牌與設計日誌 -->
         <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <div style="height: 170px; background: linear-gradient(135deg, #e5989b, #b5838d); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">WordPress 個人品牌網站</div>
@@ -150,13 +154,6 @@
             <a href="pinkly-lucy.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
           </div>
         </div>
-        <a href="pinkly-lucy.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
-          </div>
-        </div>
-<a href="pinkly-lucy.html" target="_blank" rel="noopener" data-en="Visit Project →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">前往瀏覽網站 →</a>
-          </div>
-        </div>
-        
 
         <!-- 作品 6：SOGO 全通路 Mockup 提案 -->
         <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
@@ -177,11 +174,8 @@
             <a href="sogo-mockup.html" data-en="View Case Study →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">查看提案簡報 →</a>
           </div>
         </div>
-      </div> 
+      </div>
     </section>
-  </main>
-
-</script>
   </main>
 
   <!-- 頁尾聯絡方式 (Contact) -->
