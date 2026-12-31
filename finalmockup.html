@@ -38,7 +38,6 @@
       justify-content: center;
     }
 
-    /* Top Home Bar */
     .topbar {
       position: fixed;
       top: 0;
@@ -49,19 +48,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(23, 18, 15, 0.82);
+      gap: 12px;
+      background: rgba(23, 18, 15, 0.85);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       z-index: 30;
     }
 
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .home-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       color: var(--text);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 7px 14px;
       border-radius: 10px;
@@ -81,7 +88,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 60vw;
+      max-width: 45vw;
     }
 
     .container {
@@ -132,6 +139,7 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -140,13 +148,8 @@
       box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
     }
 
-    .action-btn.web:hover {
-      border-color: var(--brand);
-    }
-
-    .action-btn.ppt:hover {
-      border-color: var(--gold);
-    }
+    .action-btn.web:hover { border-color: var(--brand); }
+    .action-btn.ppt:hover { border-color: var(--gold); }
 
     .badge {
       font-size: 0.76rem;
@@ -156,46 +159,56 @@
       letter-spacing: 0.06em;
     }
 
-    .web .badge {
-      background: var(--brand-soft);
-      color: #ffab84;
+    .web .badge { background: var(--brand-soft); color: #ffab84; }
+    .ppt .badge { background: rgba(231, 184, 106, 0.16); color: #f4d08d; }
+    .btn-title { font-size: 1.25rem; font-weight: 700; }
+    .btn-desc { font-size: 0.92rem; color: var(--muted); }
+
+    .bottom-nav {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .ppt .badge {
-      background: rgba(231, 184, 106, 0.16);
-      color: #f4d08d;
+    .nav-pill-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
-    .btn-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .btn-desc {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .nav-pill-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-1px);
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 7, 5, 0.82);
+      background: rgba(10, 7, 5, 0.84);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1220px;
+      height: 92vh;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
@@ -210,24 +223,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--border);
       gap: 12px;
       flex-wrap: wrap;
-      background: rgba(23, 18, 15, 0.78);
+      background: rgba(23, 18, 15, 0.92);
+      flex-shrink: 0;
     }
 
-    .modal-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .modal-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .modal-title { font-weight: 700; font-size: 1rem; }
+    .modal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .small-btn {
       border: 1px solid var(--border);
@@ -236,7 +241,7 @@
       padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-decoration: none;
     }
 
@@ -247,21 +252,39 @@
     }
 
     .modal-body {
-      padding: 20px;
+      padding: 16px;
       overflow-y: auto;
-    }
-
-    /* PPT 30 JPG Viewer */
-    .ppt-stage {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
+
+    .web-frame-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #121212;
+    }
+
+    .web-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 75vh;
+      border: 0;
+      display: block;
+    }
+
+    /* PPT Viewer */
+    .ppt-stage { display: flex; flex-direction: column; gap: 14px; height: 100%; }
 
     .ppt-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      flex: 1;
+      min-height: 300px;
       background: #120d0a;
       border-radius: 16px;
       overflow: hidden;
@@ -271,27 +294,10 @@
       justify-content: center;
     }
 
-    .ppt-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+    .ppt-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-    .img-fallback {
-      padding: 24px;
-      text-align: center;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 0.94rem;
-    }
-
-    .img-fallback code {
-      color: var(--gold);
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
+    .img-fallback { padding: 24px; text-align: center; color: var(--muted); line-height: 1.7; font-size: 0.94rem; }
+    .img-fallback code { color: var(--gold); background: rgba(0, 0, 0, 0.35); padding: 2px 6px; border-radius: 6px; }
 
     .ppt-meta {
       display: flex;
@@ -303,12 +309,7 @@
       flex-wrap: wrap;
     }
 
-    .thumb-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
+    .thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; flex-shrink: 0; }
 
     .thumb-item {
       flex: 0 0 92px;
@@ -321,16 +322,8 @@
       position: relative;
     }
 
-    .thumb-item.active {
-      border-color: var(--gold);
-    }
-
-    .thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .thumb-item.active { border-color: var(--gold); }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .thumb-num {
       position: absolute;
@@ -358,10 +351,7 @@
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
-    .grid-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
+    .grid-card:hover { transform: translateY(-2px); border-color: var(--gold); }
 
     .grid-card .thumb-box {
       aspect-ratio: 16 / 9;
@@ -372,12 +362,7 @@
       overflow: hidden;
     }
 
-    .grid-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .grid-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .grid-card .caption {
       padding: 7px 10px;
@@ -386,165 +371,39 @@
       display: flex;
       justify-content: space-between;
     }
-
-    /* Brand Website Mockup */
-    .brand-site {
-      background: #faf6f0;
-      color: #231812;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(35, 24, 18, 0.12);
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 24px;
-      background: #231812;
-      color: #fbf6f0;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .site-brand {
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--gold);
-    }
-
-    .site-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      border: 1px solid rgba(251, 246, 240, 0.22);
-      background: transparent;
-      color: #fbf6f0;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .pill-btn.active {
-      background: var(--brand);
-      border-color: var(--brand);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .site-hero {
-      padding: 36px 26px;
-      background: linear-gradient(125deg, #3c1f14 0%, #6f331b 55%, #b85b2c 100%);
-      color: #fffaf4;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      align-items: center;
-    }
-
-    .site-hero h2 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .site-hero p {
-      color: #f6e7d8;
-      line-height: 1.65;
-      font-size: 0.96rem;
-    }
-
-    .hero-card {
-      background: rgba(23, 14, 10, 0.45);
-      border: 1px solid rgba(255, 250, 244, 0.2);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .hero-card strong {
-      display: block;
-      color: var(--gold);
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    .site-section {
-      padding: 26px;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h3 {
-      font-size: 1.15rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .menu-card {
-      background: #ffffff;
-      border: 1px solid rgba(35, 24, 18, 0.1);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .menu-card .tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #b44b1d;
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-
-    .menu-card h4 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-    }
-
-    .menu-card p {
-      font-size: 0.88rem;
-      color: #5c493e;
-      line-height: 1.55;
-    }
   </style>
 </head>
 <body>
- <header class="topbar">
-    <a class="home-link" href="https://beautyofaires.github.io/portfolio/">← 回首頁</a>
+  <header class="topbar">
+    <div class="nav-group">
+      <a class="home-link" href="https://beautyofaires.github.io/portfolio/">← 回到作品集</a>
+      <a class="home-link" href="./finalmockup.html">↑ 回到主選單</a>
+    </div>
     <span class="topbar-note">荖子鍋餐飲集團x美編助理</span>
   </header>
 
   <main class="container">
     <span class="eyebrow">BRAND CONCEPT MOCKUP</span>
     <h1>荖子鍋餐飲集團x美編助理 Mockup</h1>
-    <p class="subtitle">選擇要檢視的全新品牌官網 Mockup 或 30 張 .JPG 簡報</p>
+    <p class="subtitle">內開預覽官方網站 Mockup，或檢視 p1.JPG ～ p30.JPG 簡報檔案</p>
 
     <div class="btn-group">
-      <button class="action-btn web" type="button" onclick="openModal('web')">
-        <span class="badge">NEW BRAND WEB</span>
+      <button class="action-btn web" type="button" onclick="openWebModal()">
+        <span class="badge">INLINE PREVIEW</span>
         <span class="btn-title">網站 Mockup</span>
-        <span class="btn-desc">暖鍋美學概念官網：湯底、檔期海報與門店體驗</span>
+        <span class="btn-desc">內開預覽官方網站 Mockup</span>
       </button>
 
-      <button class="action-btn ppt" type="button" onclick="openModal('ppt')">
+      <button class="action-btn ppt" type="button" onclick="openPptModal()">
         <span class="badge">30 JPG SLIDES</span>
         <span class="btn-title">PPT 介紹 美編 Mockup</span>
-        <span class="btn-desc">連續呈現 30 張 .JPG 簡報照片（支援縮圖與總覽）</span>
+        <span class="btn-desc">預覽 p1.JPG ～ p30.JPG 簡報檔案</span>
       </button>
+    </div>
+
+    <div class="bottom-nav">
+      <a class="nav-pill-link" href="https://beautyofaires.github.io/portfolio/">回到作品集</a>
+      <a class="nav-pill-link" href="./finalmockup.html">回到主選單</a>
     </div>
   </main>
 
@@ -559,24 +418,31 @@
   </div>
 
   <script>
-    // 30 張 .JPG 檔案設定（可依實際檔名修改資料夾與前綴）
     const TOTAL_SLIDES = 30;
-    const SLIDE_FOLDER = "ppt";
-    const SLIDE_PREFIX = "slide-";
+    const SLIDE_FOLDER = "";
     const SLIDE_EXT = ".JPG";
 
     function getSlideFilename(index1Based) {
-      const num = String(index1Based).padStart(2, "0");
-      return `${SLIDE_PREFIX}${num}${SLIDE_EXT}`;
+      return `p${index1Based}${SLIDE_EXT}`;
     }
 
     function getSlideCandidates(index1Based) {
       const filename = getSlideFilename(index1Based);
-      const rel = `${SLIDE_FOLDER}/${filename}`;
-      const list = [`./${rel}`, rel, filename];
-      try {
-        list.unshift(new URL(`./${rel}`, window.location.href).href);
-      } catch (_) {}
+      const paddedFilename = `p${String(index1Based).padStart(2, "0")}${SLIDE_EXT}`;
+      const prefixes = SLIDE_FOLDER ? [`${SLIDE_FOLDER}/`, ""] : ["", "ppt/"];
+      const names = [filename, paddedFilename];
+      const list = [];
+
+      prefixes.forEach((prefix) => {
+        names.forEach((name) => {
+          const rel = `${prefix}${name}`;
+          list.push(`./${rel}`, rel);
+          try {
+            list.unshift(new URL(`./${rel}`, window.location.href).href);
+          } catch (_) {}
+        });
+      });
+
       return [...new Set(list)];
     }
 
@@ -590,82 +456,48 @@
       };
     });
 
-    const brandTabs = {
-      soup: {
-        label: "經典湯底",
-        heroTitle: "一鍋暖心，從慢火熬煮的湯頭開始",
-        heroDesc: "以陶鍋視覺與食材分層排版呈現招牌湯底，搭配社群主視覺與桌立牌統一規範。",
-        highlightTitle: "美編重點",
-        highlightText: "湯色對比校正、食材去背光影一致、菜單價格階層明確。",
-        cards: [
-          { tag: "SIGNATURE", title: "黃金柴魚昆布鍋", desc: "清爽甘醇基底，適合搭配海報主標與家庭聚餐 Banner。" },
-          { tag: "SPICY", title: "秘製麻辣雙饗鍋", desc: "紅金對比色票設計，強化 IG 限動與外送平台縮圖點擊率。" },
-          { tag: "HERBAL", title: "藥膳養生風味鍋", desc: "溫潤大地色系排版，聚焦季節限定與銀髮友善推廣。" }
-        ]
-      },
-      campaign: {
-        label: "檔期視覺",
-        heroTitle: "節慶與會員檔期，模組化快速出圖",
-        heroDesc: "建立可套用的主視覺網格，讓美編助理在新品上市、滿額贈與壽星活動時快速產出多尺寸素材。",
-        highlightTitle: "工作流效益",
-        highlightText: "1 份主視覺 → 延伸 1:1 貼文、9:16 限動、門市海報與 LINE 圖文。",
-        cards: [
-          { tag: "SOCIAL", title: "IG / FB 活動套版", desc: "預留安全邊界與活動印章位置，避免跨平台裁切失焦。" },
-          { tag: "PRINT", title: "門店 POP 易拉寶", desc: "高解析印刷色票與 QR Code 訂位引導區塊標準化。" },
-          { tag: "CRM", title: "LINE 官方帳號圖文", desc: "六宮格分區導購，清楚呈現點數兌換與限定鍋物。" }
-        ]
-      },
-      store: {
-        label: "門店體驗",
-        heroTitle: "把排隊等待，變成品牌好感記憶",
-        heroDesc: "整合候位看板、醬料區指引與打卡牆視覺，讓線下門市與線上官網維持一致語彙。",
-        highlightTitle: "體驗亮點",
-        highlightText: "清楚動線圖示、暖光攝影風格、會員綁定引導。",
-        cards: [
-          { tag: "WAYFINDING", title: "自助吧與醬料指南", desc: "圖文比例搭配建議配方卡，降低現場詢問負擔。" },
-          { tag: "PHOTO SPOT", title: "聚餐打卡牆概念", desc: "融入品牌字標與溫馨標語，提高自然分享率。" },
-          { tag: "BOOKING", title: "快速訂位與分店頁", desc: "依區域篩選門市營業時間、停車資訊與候位狀態。" }
-        ]
-      }
-    };
-
+    let modalMode = null;
     let currentSlide = 0;
-    let currentMode = null;
-    let pptViewMode = "single"; // "single" | "grid"
-    let currentTab = "soup";
+    let pptViewMode = "single";
 
     const backdrop = document.getElementById("modalBackdrop");
     const modalTitle = document.getElementById("modalTitle");
     const modalControls = document.getElementById("modalControls");
     const modalBody = document.getElementById("modalBody");
 
-    function openModal(mode) {
-      currentMode = mode;
+    function openWebModal() {
+      modalMode = "web";
       backdrop.classList.add("open");
+      modalTitle.textContent = "網站 Mockup";
+      modalControls.innerHTML = `
+        <a class="small-btn" href="./lzpot_official_mockup.html" target="_blank" rel="noopener noreferrer">新分頁開啟</a>
+        <a class="small-btn" href="https://beautyofaires.github.io/portfolio/">回到作品集</a>
+        <button class="small-btn active" type="button" onclick="closeModal()">← 回到主選單</button>
+      `;
+      modalBody.innerHTML = `
+        <div class="web-frame-wrap">
+          <iframe src="./lzpot_official_mockup.html" title="荖子鍋官方網站 Mockup"></iframe>
+        </div>
+      `;
+    }
 
-      if (mode === "ppt") {
-        currentSlide = 0;
-        pptViewMode = "single";
-        renderPptControls();
-        renderPptView();
-      } else {
-        currentTab = "soup";
-        modalTitle.textContent = "網站 Mockup — 荖子鍋品牌概念官網";
-        modalControls.innerHTML = `
-          <button class="small-btn" type="button" onclick="closeModal()">關閉</button>
-        `;
-        renderBrandSite();
-      }
+    function openPptModal() {
+      modalMode = "ppt";
+      currentSlide = 0;
+      pptViewMode = "single";
+      backdrop.classList.add("open");
+      renderPptControls();
+      renderPptView();
     }
 
     function renderPptControls() {
-      modalTitle.textContent = `PPT 介紹 美編 Mockup（共 ${TOTAL_SLIDES} 張 .JPG）`;
+      modalTitle.textContent = `PPT 介紹 美編 Mockup`;
       modalControls.innerHTML = `
         <button class="small-btn ${pptViewMode === "single" ? "active" : ""}" type="button" onclick="setPptView('single')">單張檢視</button>
         <button class="small-btn ${pptViewMode === "grid" ? "active" : ""}" type="button" onclick="setPptView('grid')">30 張總覽</button>
         <button class="small-btn" type="button" onclick="changeSlide(-1)">上一張</button>
         <button class="small-btn" type="button" onclick="changeSlide(1)">下一張</button>
-        <button class="small-btn" type="button" onclick="closeModal()">關閉</button>
+        <button class="small-btn active" type="button" onclick="closeModal()">← 回到主選單</button>
       `;
     }
 
@@ -702,8 +534,8 @@
         <div class="ppt-stage">
           <div class="ppt-frame" id="mainSlideFrame"></div>
           <div class="ppt-meta">
-            <span>檔名：${SLIDE_FOLDER}/${s.filename}</span>
-            <span><strong>${currentSlide + 1} / ${TOTAL_SLIDES}</strong>（可按 ← → 切換）</span>
+            <span>${s.filename}</span>
+            <span><strong>${currentSlide + 1} / ${TOTAL_SLIDES}</strong></span>
           </div>
           <div class="thumb-strip" id="thumbStrip">
             ${slides.map((item, idx) => `
@@ -725,4 +557,74 @@
         imgWrap.style.width = "100%";
         imgWrap.style.height = "100%";
         el.prepend(imgWrap);
-        mountFallbackImage(imgWrap, item.candidates, `縮圖 ${item.index}`, true
+        mountFallbackImage(imgWrap, item.candidates, `縮圖 ${item.index}`, true);
+      });
+
+      const activeThumb = strip.querySelector(`.thumb-item[data-thumb-idx="${currentSlide}"]`);
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    function mountFallbackImage(container, candidates, altText, isThumb) {
+      if (!container) return;
+      let attempt = 0;
+      const img = document.createElement("img");
+      img.alt = altText;
+
+      const tryNext = () => {
+        if (attempt >= candidates.length) {
+          container.innerHTML = isThumb
+            ? `<span style="font-size:0.72rem;color:#cbbba9;">${altText}</span>`
+            : `<div class="img-fallback">尚未找到照片檔案（<code>p1.JPG</code> ～ <code>p30.JPG</code>）。</div>`;
+          return;
+        }
+        img.src = candidates[attempt++];
+      };
+
+      img.onerror = tryNext;
+      container.innerHTML = "";
+      container.appendChild(img);
+      tryNext();
+    }
+
+    function pickSlideFromGrid(idx) {
+      currentSlide = idx;
+      pptViewMode = "single";
+      renderPptControls();
+      renderPptView();
+    }
+
+    function jumpToSlide(idx) {
+      currentSlide = idx;
+      renderPptView();
+    }
+
+    function changeSlide(delta) {
+      currentSlide = (currentSlide + delta + TOTAL_SLIDES) % TOTAL_SLIDES;
+      pptViewMode = "single";
+      renderPptControls();
+      renderPptView();
+    }
+
+    function closeModal() {
+      modalMode = null;
+      backdrop.classList.remove("open");
+      modalBody.innerHTML = "";
+    }
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!backdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (modalMode === "ppt") {
+        if (e.key === "ArrowRight") changeSlide(1);
+        if (e.key === "ArrowLeft") changeSlide(-1);
+      }
+    });
+  </script>
+</body>
+</html>
