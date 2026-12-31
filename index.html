@@ -20,6 +20,22 @@
     @media (max-width: 720px) {
       .portfolio-grid { grid-template-columns: 1fr; }
     }
+
+    .portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.8rem !important;
+}
+.portfolio-grid > div {
+  grid-column: auto !important;
+  width: auto !important;
+  max-width: none !important;
+}
+@media (max-width: 720px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
   </style>
 </head>
 <body>
@@ -143,7 +159,7 @@
           </div>
         </div>
 
-        <!-- 作品 5：第一個手刻網頁作品 (Pinkly Lucy's Secret Land) -->
+      <!-- 作品 5：第一個手刻網頁作品 (Pinkly Lucy's Secret Land) -->
         <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <div style="height: 170px; background: linear-gradient(135deg, #8e9aaf, #cbc0d3); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.15rem;">Pinkly Lucy's Secret Land</div>
           <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
@@ -155,7 +171,27 @@
           </div>
         </div>
 
-        <!-- 作品 6：SOGO 全通路 Mockup 提案 -->
+        <!-- 作品 6：荖子鍋餐飲集團x美編助理 Mockup -->
+        <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+          <div style="height: 170px; background: linear-gradient(135deg, #6f331b, #b85b2c); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; padding: 1rem; text-align: center;">
+            <div style="color: #e7b86a; font-size: 0.75rem; letter-spacing: 0.14em; font-weight: 700;">BRAND &amp; 30-JPG PPT MOCKUP</div>
+            <div style="font-weight: 700; font-size: 1.2rem;">荖子鍋餐飲集團x美編助理</div>
+            <div style="color: rgba(255,255,255,0.88); font-size: 0.8rem;">Brand Web Mockup · 30-Slide Deck</div>
+          </div>
+          <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <div data-en="December 2026" style="font-size: 0.8rem; color: #c86d7a; font-weight: 600; margin-bottom: 0.3rem;">2026 年 12 月</div>
+            <h3 data-en="Laozi Pot Group x Graphic Design Assistant Mockup" style="font-size: 1.2rem; margin-bottom: 0.6rem;">荖子鍋餐飲集團x美編助理 Mockup</h3>
+            <p data-en="An interactive hub combining a brand concept website mockup and a 30-slide .JPG presentation viewer for visual and campaign proposals." style="color: #6e6870; font-size: 0.92rem; margin-bottom: 1.2rem; flex-grow: 1;">整合品牌概念官網 Mockup 與 30 張 .JPG 簡報瀏覽器的提案入口，支援回首頁導覽、單張／總覽切換與視覺規範展示。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;">
+              <span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">Brand Mockup</span>
+              <span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">30-JPG Deck</span>
+              <span style="background: #faf8f6; color: #6e6870; font-size: 0.78rem; padding: 0.25rem 0.6rem; border-radius: 6px;">UI / Visual</span>
+            </div>
+            <a href="lzpot_official_mockup.html" data-en="View Mockup Hub →" style="color: #c86d7a; text-decoration: none; font-weight: 600; font-size: 0.92rem;">查看 Mockup 入口 →</a>
+          </div>
+        </div>
+
+        <!-- 作品 7：SOGO 全通路 Mockup 提案 -->
         <div style="background: #fff; border: 1px solid #eae3e4; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
           <div style="height: 170px; background: linear-gradient(135deg, #8e1b24, #5c1118); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #fff; padding: 1rem; text-align: center;">
             <div style="color: #e5cb96; font-size: 0.75rem; letter-spacing: 0.14em; font-weight: 700;">OMNICHANNEL CASE STUDY</div>
@@ -177,6 +213,8 @@
       </div>
     </section>
   </main>
+
+
 
   <!-- 頁尾聯絡方式 (Contact) -->
   <footer id="contact" style="background: #fff; border-top: 1px solid #eae3e4; padding: 3.5rem 1.5rem; text-align: center; margin-top: 4rem; scroll-margin-top: 85px;">
