@@ -576,7 +576,7 @@
         if (attempt >= candidates.length) {
           container.innerHTML = isThumb
             ? `<span style="font-size:0.72rem;color:#cbbba9;">${altText}</span>`
-            : `<div class="img-fallback">尚未找到照片檔案（<code>p1.JPG</code> ～ <code>p30.JPG</code>）。</div>`;
+            : `<div class="img-fallback">尚未找到照片檔案（<code>p1.jpg</code> ～ <code>p30.jpg</code>）。</div>`;
           return;
         }
         img.src = candidates[attempt++];
