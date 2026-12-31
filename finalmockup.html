@@ -277,7 +277,7 @@
       display: block;
     }
 
-    /* PPT Viewer */
+    /* Single-photo PPT Viewer */
     .ppt-stage { display: flex; flex-direction: column; gap: 14px; height: 100%; }
 
     .ppt-frame {
@@ -296,6 +296,33 @@
 
     .ppt-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 246, 240, 0.25);
+      background: rgba(23, 18, 15, 0.72);
+      color: var(--text);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .arrow-btn:hover {
+      border-color: var(--gold);
+      background: rgba(36, 28, 23, 0.92);
+    }
+
+    .arrow-btn.prev { left: 14px; }
+    .arrow-btn.next { right: 14px; }
+
     .img-fallback { padding: 24px; text-align: center; color: var(--muted); line-height: 1.7; font-size: 0.94rem; }
     .img-fallback code { color: var(--gold); background: rgba(0, 0, 0, 0.35); padding: 2px 6px; border-radius: 6px; }
 
@@ -307,6 +334,22 @@
       color: var(--muted);
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .jump-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jump-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
     .thumb-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; flex-shrink: 0; }
@@ -335,42 +378,6 @@
       padding: 1px 5px;
       border-radius: 4px;
     }
-
-    .grid-30 {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-    }
-
-    .grid-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .grid-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-
-    .grid-card .thumb-box {
-      aspect-ratio: 16 / 9;
-      background: #120d0a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .grid-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .grid-card .caption {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
   </style>
 </head>
 <body>
@@ -385,7 +392,7 @@
   <main class="container">
     <span class="eyebrow">BRAND CONCEPT MOCKUP</span>
     <h1>荖子鍋餐飲集團x美編助理 Mockup</h1>
-    <p class="subtitle">內開預覽官方網站 Mockup，或檢視 p1.JPG ～ p30.JPG 簡報檔案</p>
+    <p class="subtitle">內開預覽官方網站 Mockup，或逐張翻閱 p1.jpg ～ p30.jpg 照片</p>
 
     <div class="btn-group">
       <button class="action-btn web" type="button" onclick="openWebModal()">
@@ -397,7 +404,7 @@
       <button class="action-btn ppt" type="button" onclick="openPptModal()">
         <span class="badge">30 JPG SLIDES</span>
         <span class="btn-title">PPT 介紹 美編 Mockup</span>
-        <span class="btn-desc">預覽 p1.JPG ～ p30.JPG 簡報檔案</span>
+        <span class="btn-desc">逐張顯示 p1.jpg ～ p30.jpg（附切換按鈕）</span>
       </button>
     </div>
 
@@ -419,18 +426,20 @@
 
   <script>
     const TOTAL_SLIDES = 30;
-    const SLIDE_FOLDER = "";
-    const SLIDE_EXT = ".JPG";
+    const SLIDE_FOLDER = ""; // 若放在子資料夾可改為 "ppt"
 
     function getSlideFilename(index1Based) {
-      return `p${index1Based}${SLIDE_EXT}`;
+      return `p${index1Based}.jpg`;
     }
 
     function getSlideCandidates(index1Based) {
-      const filename = getSlideFilename(index1Based);
-      const paddedFilename = `p${String(index1Based).padStart(2, "0")}${SLIDE_EXT}`;
+      const names = [
+        `p${index1Based}.jpg`,
+        `p${index1Based}.JPG`,
+        `p${String(index1Based).padStart(2, "0")}.jpg`,
+        `p${String(index1Based).padStart(2, "0")}.JPG`
+      ];
       const prefixes = SLIDE_FOLDER ? [`${SLIDE_FOLDER}/`, ""] : ["", "ppt/"];
-      const names = [filename, paddedFilename];
       const list = [];
 
       prefixes.forEach((prefix) => {
@@ -458,7 +467,6 @@
 
     let modalMode = null;
     let currentSlide = 0;
-    let pptViewMode = "single";
 
     const backdrop = document.getElementById("modalBackdrop");
     const modalTitle = document.getElementById("modalTitle");
@@ -484,55 +492,33 @@
     function openPptModal() {
       modalMode = "ppt";
       currentSlide = 0;
-      pptViewMode = "single";
       backdrop.classList.add("open");
       renderPptControls();
-      renderPptView();
+      renderSingleSlide();
     }
 
     function renderPptControls() {
-      modalTitle.textContent = `PPT 介紹 美編 Mockup`;
+      modalTitle.textContent = "PPT 介紹 美編 Mockup";
       modalControls.innerHTML = `
-        <button class="small-btn ${pptViewMode === "single" ? "active" : ""}" type="button" onclick="setPptView('single')">單張檢視</button>
-        <button class="small-btn ${pptViewMode === "grid" ? "active" : ""}" type="button" onclick="setPptView('grid')">30 張總覽</button>
-        <button class="small-btn" type="button" onclick="changeSlide(-1)">上一張</button>
-        <button class="small-btn" type="button" onclick="changeSlide(1)">下一張</button>
+        <button class="small-btn" type="button" onclick="changeSlide(-1)">← 上一張</button>
+        <button class="small-btn" type="button" onclick="changeSlide(1)">下一張 →</button>
+        <div class="jump-group">
+          <select class="jump-select" aria-label="跳轉至指定照片" onchange="jumpToSlide(Number(this.value))">
+            ${slides.map((s, idx) => `<option value="${idx}" ${idx === currentSlide ? "selected" : ""}>${s.filename}（${idx + 1}/${TOTAL_SLIDES}）</option>`).join("")}
+          </select>
+        </div>
         <button class="small-btn active" type="button" onclick="closeModal()">← 回到主選單</button>
       `;
     }
 
-    function setPptView(view) {
-      pptViewMode = view;
-      renderPptControls();
-      renderPptView();
-    }
-
-    function renderPptView() {
-      if (pptViewMode === "grid") {
-        modalBody.innerHTML = `
-          <div class="grid-30">
-            ${slides.map((s, idx) => `
-              <div class="grid-card" onclick="pickSlideFromGrid(${idx})">
-                <div class="thumb-box" data-slide-idx="${idx}"></div>
-                <div class="caption">
-                  <span>${s.label}</span>
-                  <span>${s.filename}</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-        slides.forEach((s, idx) => {
-          const box = modalBody.querySelector(`.thumb-box[data-slide-idx="${idx}"]`);
-          mountFallbackImage(box, s.candidates, `荖子鍋簡報 ${s.label}`, true);
-        });
-        return;
-      }
-
+    function renderSingleSlide() {
       const s = slides[currentSlide];
       modalBody.innerHTML = `
         <div class="ppt-stage">
-          <div class="ppt-frame" id="mainSlideFrame"></div>
+          <div class="ppt-frame" id="mainSlideFrame">
+            <button class="arrow-btn prev" type="button" aria-label="上一張" onclick="changeSlide(-1)">‹</button>
+            <button class="arrow-btn next" type="button" aria-label="下一張" onclick="changeSlide(1)">›</button>
+          </div>
           <div class="ppt-meta">
             <span>${s.filename}</span>
             <span><strong>${currentSlide + 1} / ${TOTAL_SLIDES}</strong></span>
@@ -548,7 +534,14 @@
       `;
 
       const frame = document.getElementById("mainSlideFrame");
-      mountFallbackImage(frame, s.candidates, `荖子鍋簡報 ${s.label}`, false);
+      const imgHost = document.createElement("div");
+      imgHost.style.width = "100%";
+      imgHost.style.height = "100%";
+      imgHost.style.display = "flex";
+      imgHost.style.alignItems = "center";
+      imgHost.style.justifyContent = "center";
+      frame.prepend(imgHost);
+      mountFallbackImage(imgHost, s.candidates, `荖子鍋簡報 ${s.label}`, false);
 
       const strip = document.getElementById("thumbStrip");
       slides.forEach((item, idx) => {
@@ -588,23 +581,16 @@
       tryNext();
     }
 
-    function pickSlideFromGrid(idx) {
-      currentSlide = idx;
-      pptViewMode = "single";
-      renderPptControls();
-      renderPptView();
-    }
-
     function jumpToSlide(idx) {
-      currentSlide = idx;
-      renderPptView();
+      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+      renderPptControls();
+      renderSingleSlide();
     }
 
     function changeSlide(delta) {
       currentSlide = (currentSlide + delta + TOTAL_SLIDES) % TOTAL_SLIDES;
-      pptViewMode = "single";
       renderPptControls();
-      renderPptView();
+      renderSingleSlide();
     }
 
     function closeModal() {
