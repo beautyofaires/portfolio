@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>荖子鍋餐飲集團x美編助理 Mockup</title>
+  <style>
+    :root {
+      --bg: #17120f;
+      --surface: #241c17;
+      --card: #2d231c;
+      --text: #fbf6f0;
+      --muted: #cbbba9;
+      --brand: #e06d3b;
+      --brand-soft: rgba(224, 109, 59, 0.16);
+      --gold: #e7b86a;
+      --border: rgba(251, 246, 240, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(224, 109, 59, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 0%, rgba(231, 184, 106, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 84px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Top Home Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(23, 18, 15, 0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 30;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .home-link:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .topbar-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 60vw;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      background: rgba(231, 184, 106, 0.12);
+      border: 1px solid rgba(231, 184, 106, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(45, 35, 28, 0.96), rgba(30, 23, 19, 0.96));
+      color: var(--text);
+      border-radius: 20px;
+      padding: 28px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+    }
+
+    .action-btn.web:hover {
+      border-color: var(--brand);
+    }
+
+    .action-btn.ppt:hover {
+      border-color: var(--gold);
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .web .badge {
+      background: var(--brand-soft);
+      color: #ffab84;
+    }
+
+    .ppt .badge {
+      background: rgba(231, 184, 106, 0.16);
+      color: #f4d08d;
+    }
+
+    .btn-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .btn-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 5, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(23, 18, 15, 0.78);
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .small-btn:hover,
+    .small-btn.active {
+      border-color: var(--gold);
+      background: rgba(231, 184, 106, 0.16);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    /* PPT 30 JPG Viewer */
+    .ppt-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ppt-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #120d0a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ppt-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-fallback {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .img-fallback code {
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .ppt-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .thumb-item {
+      flex: 0 0 92px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #120d0a;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .thumb-item.active {
+      border-color: var(--gold);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-num {
+      position: absolute;
+      bottom: 3px;
+      right: 4px;
+      font-size: 0.7rem;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .grid-30 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .grid-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .grid-card .thumb-box {
+      aspect-ratio: 16 / 9;
+      background: #120d0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .grid-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-card .caption {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Brand Website Mockup */
+    .brand-site {
+      background: #faf6f0;
+      color: #231812;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(35, 24, 18, 0.12);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: #231812;
+      color: #fbf6f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+
+    .site-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(251, 246, 240, 0.22);
+      background: transparent;
+      color: #fbf6f0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .site-hero {
+      padding: 36px 26px;
+      background: linear-gradient(125deg, #3c1f14 0%, #6f331b 55%, #b85b2c 100%);
+      color: #fffaf4;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .site-hero h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .site-hero p {
+      color: #f6e7d8;
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    .hero-card {
+      background: rgba(23, 14, 10, 0.45);
+      border: 1px solid rgba(255, 250, 244, 0.2);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .hero-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .site-section {
+      padding: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h3 {
+      font-size: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border: 1px solid rgba(35, 24, 18, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .menu-card .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b44b1d;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .menu-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: #5c493e;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+ <header class="topbar">
+    <a class="home-link" href="https://beautyofaires.github.io/portfolio/">← 回首頁</a>
+    <span class="topbar-note">荖子鍋餐飲集團x美編助理</span>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">BRAND CONCEPT MOCKUP</span>
+    <h1>荖子鍋餐飲集團x美編助理 Mockup</h1>
+    <p class="subtitle">選擇要檢視的全新品牌官網 Mockup 或 30 張 .JPG 簡報</p>
+
+    <div class="btn-group">
+      <button class="action-btn web" type="button" onclick="openModal('web')">
+        <span class="badge">NEW BRAND WEB</span>
+        <span class="btn-title">網站 Mockup</span>
+        <span class="btn-desc">暖鍋美學概念官網：湯底、檔期海報與門店體驗</span>
+      </button>
+
+      <button class="action-btn ppt" type="button" onclick="openModal('ppt')">
+        <span class="badge">30 JPG SLIDES</span>
+        <span class="btn-title">PPT 介紹 美編 Mockup</span>
+        <span class="btn-desc">連續呈現 30 張 .JPG 簡報照片（支援縮圖與總覽）</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">預覽</div>
+        <div class="modal-controls" id="modalControls"></div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 30 張 .JPG 檔案設定（可依實際檔名修改資料夾與前綴）
+    const TOTAL_SLIDES = 30;
+    const SLIDE_FOLDER = "ppt";
+    const SLIDE_PREFIX = "slide-";
+    const SLIDE_EXT = ".JPG";
+
+    function getSlideFilename(index1Based) {
+      const num = String(index1Based).padStart(2, "0");
+      return `${SLIDE_PREFIX}${num}${SLIDE_EXT}`;
+    }
+
+    function getSlideCandidates(index1Based) {
+      const filename = getSlideFilename(index1Based);
+      const rel = `${SLIDE_FOLDER}/${filename}`;
+      const list = [`./${rel}`, rel, filename];
+      try {
+        list.unshift(new URL(`./${rel}`, window.location.href).href);
+      } catch (_) {}
+      return [...new Set(list)];
+    }
+
+    const slides = Array.from({ length: TOTAL_SLIDES }, (_, i) => {
+      const n = i + 1;
+      return {
+        index: n,
+        label: `第 ${n} 張`,
+        filename: getSlideFilename(n),
+        candidates: getSlideCandidates(n)
+      };
+    });
+
+    const brandTabs = {
+      soup: {
+        label: "經典湯底",
+        heroTitle: "一鍋暖心，從慢火熬煮的湯頭開始",
+        heroDesc: "以陶鍋視覺與食材分層排版呈現招牌湯底，搭配社群主視覺與桌立牌統一規範。",
+        highlightTitle: "美編重點",
+        highlightText: "湯色對比校正、食材去背光影一致、菜單價格階層明確。",
+        cards: [
+          { tag: "SIGNATURE", title: "黃金柴魚昆布鍋", desc: "清爽甘醇基底，適合搭配海報主標與家庭聚餐 Banner。" },
+          { tag: "SPICY", title: "秘製麻辣雙饗鍋", desc: "紅金對比色票設計，強化 IG 限動與外送平台縮圖點擊率。" },
+          { tag: "HERBAL", title: "藥膳養生風味鍋", desc: "溫潤大地色系排版，聚焦季節限定與銀髮友善推廣。" }
+        ]
+      },
+      campaign: {
+        label: "檔期視覺",
+        heroTitle: "節慶與會員檔期，模組化快速出圖",
+        heroDesc: "建立可套用的主視覺網格，讓美編助理在新品上市、滿額贈與壽星活動時快速產出多尺寸素材。",
+        highlightTitle: "工作流效益",
+        highlightText: "1 份主視覺 → 延伸 1:1 貼文、9:16 限動、門市海報與 LINE 圖文。",
+        cards: [
+          { tag: "SOCIAL", title: "IG / FB 活動套版", desc: "預留安全邊界與活動印章位置，避免跨平台裁切失焦。" },
+          { tag: "PRINT", title: "門店 POP 易拉寶", desc: "高解析印刷色票與 QR Code 訂位引導區塊標準化。" },
+          { tag: "CRM", title: "LINE 官方帳號圖文", desc: "六宮格分區導購，清楚呈現點數兌換與限定鍋物。" }
+        ]
+      },
+      store: {
+        label: "門店體驗",
+        heroTitle: "把排隊等待，變成品牌好感記憶",
+        heroDesc: "整合候位看板、醬料區指引與打卡牆視覺，讓線下門市與線上官網維持一致語彙。",
+        highlightTitle: "體驗亮點",
+        highlightText: "清楚動線圖示、暖光攝影風格、會員綁定引導。",
+        cards: [
+          { tag: "WAYFINDING", title: "自助吧與醬料指南", desc: "圖文比例搭配建議配方卡，降低現場詢問負擔。" },
+          { tag: "PHOTO SPOT", title: "聚餐打卡牆概念", desc: "融入品牌字標與溫馨標語，提高自然分享率。" },
+          { tag: "BOOKING", title: "快速訂位與分店頁", desc: "依區域篩選門市營業時間、停車資訊與候位狀態。" }
+        ]
+      }
+    };
+
+    let currentSlide = 0;
+    let currentMode = null;
+    let pptViewMode = "single"; // "single" | "grid"
+    let currentTab = "soup";
+
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalControls = document.getElementById("modalControls");
+    const modalBody = document.getElementById("modalBody");
+
+    function openModal(mode) {
+      currentMode = mode;
+      backdrop.classList.add("open");
+
+      if (mode === "ppt") {
+        currentSlide = 0;
+        pptViewMode = "single";
+        renderPptControls();
+        renderPptView();
+      } else {
+        currentTab = "soup";
+        modalTitle.textContent = "網站 Mockup — 荖子鍋品牌概念官網";
+        modalControls.innerHTML = `
+          <button class="small-btn" type="button" onclick="closeModal()">關閉</button>
+        `;
+        renderBrandSite();
+      }
+    }
+
+    function renderPptControls() {
+      modalTitle.textContent = `PPT 介紹 美編 Mockup（共 ${TOTAL_SLIDES} 張 .JPG）`;
+      modalControls.innerHTML = `
+        <button class="small-btn ${pptViewMode === "single" ? "active" : ""}" type="button" onclick="setPptView('single')">單張檢視</button>
+        <button class="small-btn ${pptViewMode === "grid" ? "active" : ""}" type="button" onclick="setPptView('grid')">30 張總覽</button>
+        <button class="small-btn" type="button" onclick="changeSlide(-1)">上一張</button>
+        <button class="small-btn" type="button" onclick="changeSlide(1)">下一張</button>
+        <button class="small-btn" type="button" onclick="closeModal()">關閉</button>
+      `;
+    }
+
+    function setPptView(view) {
+      pptViewMode = view;
+      renderPptControls();
+      renderPptView();
+    }
+
+    function renderPptView() {
+      if (pptViewMode === "grid") {
+        modalBody.innerHTML = `
+          <div class="grid-30">
+            ${slides.map((s, idx) => `
+              <div class="grid-card" onclick="pickSlideFromGrid(${idx})">
+                <div class="thumb-box" data-slide-idx="${idx}"></div>
+                <div class="caption">
+                  <span>${s.label}</span>
+                  <span>${s.filename}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        slides.forEach((s, idx) => {
+          const box = modalBody.querySelector(`.thumb-box[data-slide-idx="${idx}"]`);
+          mountFallbackImage(box, s.candidates, `荖子鍋簡報 ${s.label}`, true);
+        });
+        return;
+      }
+
+      const s = slides[currentSlide];
+      modalBody.innerHTML = `
+        <div class="ppt-stage">
+          <div class="ppt-frame" id="mainSlideFrame"></div>
+          <div class="ppt-meta">
+            <span>檔名：${SLIDE_FOLDER}/${s.filename}</span>
+            <span><strong>${currentSlide + 1} / ${TOTAL_SLIDES}</strong>（可按 ← → 切換）</span>
+          </div>
+          <div class="thumb-strip" id="thumbStrip">
+            ${slides.map((item, idx) => `
+              <div class="thumb-item ${idx === currentSlide ? "active" : ""}" data-thumb-idx="${idx}" onclick="jumpToSlide(${idx})">
+                <span class="thumb-num">${item.index}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      const frame = document.getElementById("mainSlideFrame");
+      mountFallbackImage(frame, s.candidates, `荖子鍋簡報 ${s.label}`, false);
+
+      const strip = document.getElementById("thumbStrip");
+      slides.forEach((item, idx) => {
+        const el = strip.querySelector(`.thumb-item[data-thumb-idx="${idx}"]`);
+        const imgWrap = document.createElement("div");
+        imgWrap.style.width = "100%";
+        imgWrap.style.height = "100%";
+        el.prepend(imgWrap);
+        mountFallbackImage(imgWrap, item.candidates, `縮圖 ${item.index}`, true
