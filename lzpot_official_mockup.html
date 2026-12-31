@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>荖子鍋餐飲集團 | 旗下雙品牌：荖子鍋 &amp; 燒肉來一喀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            950: '#0d0d0d',
+                            900: '#121212',
+                            800: '#1a1a1a',
+                            700: '#242424',
+                            600: '#333333',
+                        },
+                        gold: {
+                            300: '#f3d98b',
+                            400: '#e5c158',
+                            500: '#d4af37',
+                            600: '#b89428',
+                            700: '#92721a',
+                        },
+                        crimson: {
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e5e5e5;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Brushed Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #f3d98b 0%, #d4af37 50%, #aa8620 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 50%, #b89428 100%);
+        }
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #f3d98b 0%, #e5c158 50%, #d4af37 100%);
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+        /* Hero Ambient Glow */
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(18,18,18,0.96) 0%, rgba(18,18,18,0.78) 48%, rgba(18,18,18,0.38) 100%),
+                        linear-gradient(0deg, rgba(18,18,18,1) 0%, rgba(18,18,18,0) 25%);
+        }
+        /* Card Hover Image Zoom */
+        .feature-card:hover .feature-img {
+            transform: scale(1.06);
+        }
+        /* Modal animation */
+        .modal-enter {
+            animation: fadeInScale 0.25s ease-out forwards;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        /* Tab Active Indicator */
+        .menu-tab.active {
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 100%);
+            color: #121212;
+            border-color: #d4af37;
+            font-weight: 700;
+        }
+        .brand-store-tab.active {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            color: #ffffff;
+            border-color: #d4af37;
+            box-shadow: 0 4px 20px rgba(185, 28, 28, 0.35);
+        }
+        .city-tab.active {
+            background-color: #d4af37;
+            color: #121212;
+            border-color: #d4af37;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-charcoal-950">
+
+    <!-- 1. Sticky Top Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-charcoal-900/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-crimson-700/90 border border-gold-500/60 flex items-center justify-center shadow-lg shadow-crimson-800/30">
+                        <span class="font-serif font-bold text-gold-400 text-xl">荖</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-baseline space-x-2">
+                            <span class="font-serif text-xl sm:text-2xl font-bold tracking-widest text-gold-gradient">荖子鍋</span>
+                            <span class="text-xs text-stone-300 tracking-wider hidden sm:inline">餐飲集團</span>
+                        </div>
+                        <span class="text-[10px] tracking-[0.25em] text-stone-400 uppercase -mt-0.5">LZPOT GROUP</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">首頁</a>
+                    <a href="#menu" onclick="filterMenuAndScroll('hotpot')" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">荖子鍋</a>
+                    <a href="#menu" onclick="filterMenuAndScroll('bbq')" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">燒肉來一喀</a>
+                    <a href="#stores" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">門市查詢</a>
+                    <a href="#story" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">品牌故事</a>
+                    <a href="#news" class="text-sm font-medium text-stone-200 hover:text-gold-400 transition-colors">最新消息</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openReservationModal()" class="bg-gold-gradient text-charcoal-950 font-bold text-sm px-5 py-2.5 rounded-lg shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 transition-all transform hover:-translate-y-0.5 cursor-pointer flex items-center space-x-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>線上訂位</span>
+                    </button>
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg bg-charcoal-800 border border-white/10 text-stone-200 hover:text-gold-400 focus:outline-none" aria-label="開啟選單">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-charcoal-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#hero" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">首頁</a>
+            <a href="#menu" onclick="filterMenuAndScroll('hotpot'); closeMobileMenu();" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">荖子鍋（火鍋專門）</a>
+            <a href="#menu" onclick="filterMenuAndScroll('bbq'); closeMobileMenu();" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">燒肉來一喀（燒肉專門）</a>
+            <a href="#stores" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">門市查詢</a>
+            <a href="#story" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">品牌故事</a>
+            <a href="#news" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-lg text-stone-200 hover:bg-charcoal-800 hover:text-gold-400 transition">最新消息</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Banner Section -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden bg-charcoal-950">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80" 
+                 alt="荖子鍋餐飲集團 雙品牌" 
+                 class="w-full h-full object-cover object-center opacity-75"
+                 onerror="this.src='https://placehold.co/1920x1080/1a1a1a/d4af37?text=LZPOT+GROUP'">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Content Container -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-charcoal-900/85 border border-gold-500/40 text-gold-400 text-xs tracking-widest mb-6">
+                    <i class="fa-solid fa-fire-flame-curved text-crimson-600"></i>
+                    <span>旗下雙品牌獨立門市：火鍋歸火鍋，燒肉歸燒肉</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wider leading-tight mb-5 text-white">
+                    <span class="text-gold-gradient block mb-2">荖子鍋餐飲集團</span>
+                    <span class="text-2xl sm:text-3xl lg:text-4xl font-medium text-stone-100">專注極致・雙品牌獨立經營</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-stone-300 leading-relaxed mb-9 max-w-xl">
+                    集團旗下擁有兩大獨立專門品牌：<strong class="text-gold-300">「荖子鍋」</strong>專注職人熬煮個人鍋物（全台 25 間門市），以及<strong class="text-gold-300">「燒肉來一喀」</strong>專注嚴選炭火個人燒肉（重慶店、青埔店）。獨立空間、極致風味。
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openReservationModal()" class="bg-crimson-700 hover:bg-crimson-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-crimson-800/40 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-base cursor-pointer">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>立即訂位</span>
+                    </button>
+                    <a href="#stores" class="border border-gold-500/80 text-gold-400 hover:bg-gold-500/15 font-medium px-8 py-4 rounded-xl transition-all flex items-center justify-center space-x-2 text-base">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>查詢門市據點</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="mt-12 pt-8 border-t border-white/15 grid grid-cols-3 gap-6 max-w-lg">
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">25<span class="text-base font-sans ml-0.5">間</span></div>
+                        <div class="text-xs sm:text-sm text-stone-400 mt-1">荖子鍋專門店</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">2<span class="text-base font-sans ml-0.5">間</span></div>
+                        <div class="text-xs sm:text-sm text-stone-400 mt-1">燒肉來一喀門市</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">100%</div>
+                        <div class="text-xs sm:text-sm text-stone-400 mt-1">獨立專門品牌</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Dual Independent Brand Showcase Cards -->
+    <section class="relative z-20 -mt-10 sm:-mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Brand Card 1: 荖子鍋 -->
+            <div onclick="filterMenuAndScroll('hotpot')" class="feature-card group relative h-76 sm:h-84 rounded-2xl overflow-hidden border border-gold-500/30 shadow-2xl cursor-pointer bg-charcoal-800">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80" 
+                     alt="荖子鍋 職人個人鍋物" 
+                     class="feature-img w-full h-full object-cover transition-transform duration-700"
+                     onerror="this.src='https://placehold.co/800x500/242424/d4af37?text=LZPOT+Hotpot'">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/55 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                    <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-crimson-700/90 text-white text-xs font-medium tracking-wider shadow">
+                        <i class="fa-solid fa-bowl-food"></i>
+                        <span>火鍋專門品牌 ・ 全台 25 間</span>
+                    </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex items-end justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold-400 transition-colors">荖子鍋（職人個人鍋物）</h3>
+                        <p class="text-sm text-stone-300 mt-1.5">秘製麻辣・老火白湯・鮮切肉盤，獨立鍋物專門店</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span onclick="event.stopPropagation(); switchStoreBrandAndScroll('hotpot')" class="text-xs px-3 py-1.5 rounded-lg bg-charcoal-900/90 border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition">
+                                查看 25 間火鍋門市
+                            </span>
+                            <a href="https://lzpot.com/store/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 text-stone-200 hover:bg-white/20 transition inline-flex items-center space-x-1">
+                                <span>官方門市頁</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 shrink-0 rounded-full bg-gold-500/20 border border-gold-500/60 flex items-center justify-center text-gold-400 group-hover:bg-gold-500 group-hover:text-charcoal-950 transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Card 2: 燒肉來一喀 -->
+            <div onclick="filterMenuAndScroll('bbq')" class="feature-card group relative h-76 sm:h-84 rounded-2xl overflow-hidden border border-gold-500/30 shadow-2xl cursor-pointer bg-charcoal-800">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80" 
+                     alt="燒肉來一喀 個人／嚴選燒肉" 
+                     class="feature-img w-full h-full object-cover transition-transform duration-700"
+                     onerror="this.src='https://placehold.co/800x500/242424/d4af37?text=Yakiniku+BBQ'">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/55 to-transparent"></div>
+                <div class="absolute top-4 left-4">
+                    <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-gold-500/95 text-charcoal-950 text-xs font-bold tracking-wider shadow">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>燒肉專門品牌 ・ 2 間門市</span>
+                    </span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex items-end justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold-400 transition-colors">燒肉來一喀（個人／嚴選燒肉）</h3>
+                        <p class="text-sm text-stone-300 mt-1.5">炭火直烤・極上牛小排・重慶店 / 青埔店 獨立限定</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span onclick="event.stopPropagation(); switchStoreBrandAndScroll('bbq')" class="text-xs px-3 py-1.5 rounded-lg bg-charcoal-900/90 border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 transition">
+                                查看 2 間燒肉門市
+                            </span>
+                            <a href="https://lzpot.com/%E7%87%92%E8%82%89%E4%BE%86%E4%B8%80%E5%96%80/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 text-stone-200 hover:bg-white/20 transition inline-flex items-center space-x-1">
+                                <span>官方品牌頁</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-11 h-11 shrink-0 rounded-full bg-gold-500/20 border border-gold-500/60 flex items-center justify-center text-gold-400 group-hover:bg-gold-500 group-hover:text-charcoal-950 transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Menu Section -->
+    <section id="menu" class="py-20 bg-charcoal-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-gold-500 text-xs font-bold tracking-[0.25em] uppercase">Signature Menu</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">雙品牌精選菜單</h2>
+                <div class="w-16 h-0.5 bg-gold-500 mx-auto mb-4"></div>
+                <p class="text-stone-400 text-sm sm:text-base">每道餐點均清楚標示所屬獨立品牌，前往對應門市即可享用。</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" id="menu-tabs">
+                <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-5 py-2.5 rounded-full text-sm border border-white/15 text-stone-200 transition-all cursor-pointer">全部</button>
+                <button onclick="filterMenu('hotpot')" data-cat="hotpot" class="menu-tab px-5 py-2.5 rounded-full text-sm border border-white/15 text-stone-200 hover:border-gold-500/50 transition-all cursor-pointer">荖子鍋 - 湯底與肉品</button>
+                <button onclick="filterMenu('bbq')" data-cat="bbq" class="menu-tab px-5 py-2.5 rounded-full text-sm border border-white/15 text-stone-200 hover:border-gold-500/50 transition-all cursor-pointer">燒肉來一喀 - 燒肉套餐</button>
+                <button onclick="filterMenu('seafood')" data-cat="seafood" class="menu-tab px-5 py-2.5 rounded-full text-sm border border-white/15 text-stone-200 hover:border-gold-500/50 transition-all cursor-pointer">海鮮與單點</button>
+                <button onclick="filterMenu('dessert')" data-cat="dessert" class="menu-tab px-5 py-2.5 rounded-full text-sm border border-white/15 text-stone-200 hover:border-gold-500/50 transition-all cursor-pointer">飲品與甜點</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Menu items injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Brand Story Section -->
+    <section id="story" class="py-24 bg-charcoal-800/60 border-y border-white/5 relative overflow-hidden">
+        <!-- Subtle Decorative Accent -->
+        <div class="absolute -right-32 -top-32 w-96 h-96 bg-crimson-700/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-32 -bottom-32 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Image Collage -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" 
+                             alt="荖子鍋 職人熬湯" 
+                             class="w-full h-56 sm:h-64 object-cover rounded-2xl border border-gold-500/20 shadow-xl"
+                             onerror="this.src='https://placehold.co/400x500/1a1a1a/d4af37?text=Craftsmanship'">
+                        <div class="bg-charcoal-900/90 border border-gold-500/30 rounded-2xl p-5">
+                            <div class="font-serif text-xl font-bold text-gold-400">荖子鍋</div>
+                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">專注個人鍋物，每日現熬湯頭，全台 25 間門市深耕北台灣。</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-crimson-800/30 border border-crimson-700/40 rounded-2xl p-5">
+                            <div class="font-serif text-xl font-bold text-white">燒肉來一喀</div>
+                            <p class="text-xs text-stone-300 mt-1 leading-relaxed">專注炭火燒肉體驗，目前於台北重慶店與桃園青埔店獨立營運。</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80" 
+                             alt="燒肉來一喀 炭火燒烤" 
+                             class="w-full h-56 sm:h-64 object-cover rounded-2xl border border-gold-500/20 shadow-xl"
+                             onerror="this.src='https://placehold.co/400x500/1a1a1a/d4af37?text=Charcoal+BBQ'">
+                    </div>
+                </div>
+
+                <!-- Story Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-gold-500 text-xs font-bold tracking-[0.25em] uppercase">Brand Story</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug">
+                        專注單一領域・<span class="text-gold-gradient">極致職人精神</span>
+                    </h2>
+                    <div class="w-16 h-0.5 bg-crimson-600"></div>
+                    <p class="text-stone-300 leading-relaxed">
+                        「荖子鍋餐飲集團」堅持<strong class="text-white">「火鍋歸火鍋，燒肉歸燒肉」</strong>的專業分工理念。我們不將兩種料理倉促混雜在同一間店，而是分別打造各自專屬的空間與設備，讓每位顧客都能在最適合的環境中，享受最純粹的職人手藝。
+                    </p>
+                    <p class="text-stone-300 leading-relaxed">
+                        無論是想喝一碗慢火細熬溫潤甘醇的個人小火鍋，或是想在專屬排煙的烤爐前大口品嚐現切牛肉與秘製醬燒，荖子鍋與燒肉來一喀都能為您提供最到位的一餐。
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check-circle text-gold-500 mt-1"></i>
+                            <div>
+                                <div class="font-bold text-sm text-white">獨立門市營運</div>
+                                <div class="text-xs text-stone-400">鍋物與燒肉各自專精</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check-circle text-gold-500 mt-1"></i>
+                            <div>
+                                <div class="font-bold text-sm text-white">嚴選現切肉品</div>
+                                <div class="text-xs text-stone-400">鎖住鮮甜原汁肉香</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check-circle text-gold-500 mt-1"></i>
+                            <div>
+                                <div class="font-bold text-sm text-white">安心食材把關</div>
+                                <div class="text-xs text-stone-400">每日新鮮配送到店</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-16 bg-charcoal-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-gold-500 text-xs font-bold tracking-[0.25em] uppercase">Latest News</span>
+                    <h2 class="font-serif text-3xl font-bold text-white mt-1">最新消息與活動</h2>
+                </div>
+                <span class="text-sm text-stone-400">掌握雙品牌最新季節限定與門市優惠</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="bg-charcoal-800 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition-all">
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-0.5 rounded bg-crimson-700/85 text-white">荖子鍋</span>
+                        <span class="text-stone-400">2026.12.20</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">冬季暖心・秘製麻辣鍋與老火白湯升級上市</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">全台 25 間荖子鍋門市同步供應，搭配現切肉盤與鮮甜蔬菜，暖胃首選。</p>
+                </article>
+                <article class="bg-charcoal-800 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition-all">
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-0.5 rounded bg-gold-500 text-charcoal-950 font-bold">燒肉來一喀</span>
+                        <span class="text-stone-400">2026.12.10</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">重慶店・青埔店限定！個人燒肉套餐加量不加價</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">平日午間前往燒肉來一喀，點選指定牛小排套餐即贈秘製鹽蔥與解膩冰沙。</p>
+                </article>
+                <article class="bg-charcoal-800 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition-all">
+                    <div class="flex items-center justify-between text-xs mb-3">
+                        <span class="px-2.5 py-0.5 rounded bg-charcoal-700 text-gold-400 border border-gold-500/30">集團會員</span>
+                        <span class="text-stone-400">2026.11.28</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-bold text-white mb-2">當月壽星預約任一品牌門市・享專屬海味贈禮</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">透過官網線上訂位並於現場出示證件，荖子鍋或燒肉來一喀皆享壽星禮遇。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Store Locator Section (Accurate Brand & City Filtering) -->
+    <section id="stores" class="py-20 bg-charcoal-950 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-gold-500 text-xs font-bold tracking-[0.25em] uppercase">Store Locator</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">全台門市查詢</h2>
+                <div class="w-16 h-0.5 bg-gold-500 mx-auto mb-4"></div>
+                <p class="text-stone-400 text-sm sm:text-base">請先選擇品牌，再依縣市篩選您鄰近的門市據點。</p>
+            </div>
+
+            <!-- Step 1: Brand Switcher Tabs -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-8">
+                <button onclick="switchStoreBrand('hotpot')" id="tab-brand-hotpot" class="brand-store-tab active px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold border border-white/15 bg-charcoal-900 text-stone-200 transition-all cursor-pointer flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <span>荖子鍋門市（25間）</span>
+                </button>
+                <button onclick="switchStoreBrand('bbq')" id="tab-brand-bbq" class="brand-store-tab px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold border border-white/15 bg-charcoal-900 text-stone-200 hover:border-gold-500/50 transition-all cursor-pointer flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>燒肉來一喀門市（2間）</span>
+                </button>
+            </div>
+
+            <!-- Step 2: City Filter Tabs (Dynamic) -->
+            <div id="city-tabs" class="flex flex-wrap justify-center gap-2.5 mb-10">
+                <!-- Injected dynamically via JS -->
+            </div>
+
+            <!-- Store Cards Grid -->
+            <div id="store-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Stores injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-charcoal-950 border-t border-gold-500/20 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Column -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-lg bg-crimson-700 border border-gold-500/60 flex items-center justify-center">
+                            <span class="font-serif font-bold text-gold-400 text-lg">荖</span>
+                        </div>
+                        <div>
+                            <div class="font-serif text-xl font-bold text-gold-gradient tracking-wider">荖子鍋餐飲集團</div>
+                            <div class="text-[10px] tracking-[0.2em] text-stone-400">LZPOT.COM</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        旗下擁有「荖子鍋」火鍋專門店（25 間）與「燒肉來一喀」燒肉專門店（2 間），以專業分工提供極致美味。
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-charcoal-800 border border-white/10 flex items-center justify-center text-stone-300 hover:text-gold-400 hover:border-gold-500/50 transition" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-charcoal-800 border border-white/10 flex items-center justify-center text-stone-300 hover:text-gold-400 hover:border-gold-500/50 transition" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-charcoal-800 border border-white/10 flex items-center justify-center text-stone-300 hover:text-gold-400 hover:border-gold-500/50 transition" aria-label="Line">
+                            <i class="fa-brands fa-line"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Official Brand Links -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-400 mb-4">旗下品牌官方頁面</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li>
+                            <a href="https://lzpot.com/store/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition inline-flex items-center space-x-1.5">
+                                <span>荖子鍋門市</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://lzpot.com/%E7%87%92%E8%82%89%E4%BE%86%E4%B8%80%E5%96%80/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition inline-flex items-center space-x-1.5">
+                                <span>燒肉來一喀</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </li>
+                        <li><a href="#story" class="hover:text-gold-400 transition">品牌故事</a></li>
+                        <li><a href="#news" class="hover:text-gold-400 transition">最新消息與活動</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dining Services -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-400 mb-4">餐飲服務</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-400">
+                        <li><button onclick="openReservationModal('荖子鍋')" class="hover:text-gold-400 transition cursor-pointer">荖子鍋線上訂位</button></li>
+                        <li><button onclick="openReservationModal('燒肉來一喀')" class="hover:text-gold-400 transition cursor-pointer">燒肉來一喀線上訂位</button></li>
+                        <li><a href="#menu" onclick="filterMenuAndScroll('hotpot')" class="hover:text-gold-400 transition">湯底與肉品菜單</a></li>
+                        <li><a href="#menu" onclick="filterMenuAndScroll('bbq')" class="hover:text-gold-400 transition">個人燒肉套餐菜單</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-serif text-base font-bold text-gold-400 mb-4">總部聯絡資訊</h4>
+                    <ul class="space-y-3 text-sm text-stone-400">
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fa-solid fa-phone text-gold-500 mt-1"></i>
+                            <span>客服專線：(02) 2628-8888</span>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fa-regular fa-envelope text-gold-500 mt-1"></i>
+                            <span>service@lzpot.com</span>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fa-regular fa-clock text-gold-500 mt-1"></i>
+                            <span>服務時間：每日 11:00 - 22:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; 2027 荖子鍋餐飲集團 LZPOT GROUP. All Rights Reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-stone-300 transition">隱私權政策</a>
+                    <a href="#" class="hover:text-stone-300 transition">服務條款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal (Dynamic Brand & Store Selection) -->
+    <div id="reservation-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="modal-enter relative w-full max-w-lg bg-charcoal-900 border border-gold-500/40 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-charcoal-800 border-b border-white/10">
+                <div>
+                    <h3 id="res-modal-title" class="font-serif text-xl font-bold text-gold-gradient">線上預約訂位</h3>
+                    <p id="res-modal-subtitle" class="text-xs text-stone-400">請先選擇品牌，系統將自動顯示對應門市清單</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="inline-flex rounded-lg bg-charcoal-900 border border-white/15 p-0.5 text-[11px]" role="group" aria-label="Reservation Language">
+                        <button type="button" id="res-lang-zh" onclick="setReservationLang('zh')" class="px-2 py-1 rounded-md bg-gold-500 text-charcoal-950 font-bold cursor-pointer transition">中文</button>
+                        <button type="button" id="res-lang-en" onclick="setReservationLang('en')" class="px-2 py-1 rounded-md text-stone-300 hover:text-white cursor-pointer transition">EN</button>
+                    </div>
+                    <button onclick="closeReservationModal()" class="w-8 h-8 rounded-full bg-charcoal-700 text-stone-300 hover:text-white hover:bg-crimson-700 transition flex items-center justify-center cursor-pointer" aria-label="關閉">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body: Form -->
+            <form id="reservation-form" onsubmit="handleReservationSubmit(event)" class="p-6 space-y-4">
+                <!-- Step 1: Select Brand -->
+                <div>
+                    <label id="res-label-brand" class="block text-xs font-medium text-stone-300 mb-1.5">第一步：選擇品牌</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="brand" value="荖子鍋" checked onchange="updateReservationStores()" class="peer sr-only">
+                            <div class="text-center py-3 rounded-xl border border-white/15 bg-charcoal-800 text-sm text-stone-300 peer-checked:border-gold-500 peer-checked:bg-crimson-700/30 peer-checked:text-gold-400 font-bold transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-bowl-food"></i>
+                                <span id="res-brand-hotpot">荖子鍋 (25間)</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="brand" value="燒肉來一喀" onchange="updateReservationStores()" class="peer sr-only">
+                            <div class="text-center py-3 rounded-xl border border-white/15 bg-charcoal-800 text-sm text-stone-300 peer-checked:border-gold-500 peer-checked:bg-gold-500/20 peer-checked:text-gold-400 font-bold transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-fire"></i>
+                                <span id="res-brand-bbq">燒肉來一喀 (2間)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Store (Dynamic) -->
+                <div>
+                    <label id="res-label-store" class="block text-xs font-medium text-stone-300 mb-1.5">第二步：選擇門市</label>
+                    <select id="res-store" required class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                        <!-- Options injected via JS based on selected brand -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label id="res-label-date" class="block text-xs font-medium text-stone-300 mb-1.5">用餐日期</label>
+                        <input type="date" id="res-date" required class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label id="res-label-time" class="block text-xs font-medium text-stone-300 mb-1.5">用餐時段</label>
+                        <select id="res-time" required class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                            <option value="11:30">11:30</option>
+                            <option value="12:30">12:30</option>
+                            <option value="13:30">13:30</option>
+                            <option value="17:30">17:30</option>
+                            <option value="18:30" selected>18:30</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:30">20:30</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label id="res-label-people" class="block text-xs font-medium text-stone-300 mb-1.5">用餐人數</label>
+                        <select id="res-people" required class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                            <option value="1 位" data-zh="1 位" data-en="1 Guest">1 位</option>
+                            <option value="2 位" data-zh="2 位" data-en="2 Guests" selected>2 位</option>
+                            <option value="3 位" data-zh="3 位" data-en="3 Guests">3 位</option>
+                            <option value="4 位" data-zh="4 位" data-en="4 Guests">4 位</option>
+                            <option value="5-6 位" data-zh="5-6 位" data-en="5-6 Guests">5-6 位</option>
+                            <option value="7 位以上" data-zh="7 位以上" data-en="7+ Guests">7 位以上</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="res-label-name" class="block text-xs font-medium text-stone-300 mb-1.5">訂位大名</label>
+                        <input type="text" id="res-name" required placeholder="例如：王小明" class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <label id="res-label-phone" class="block text-xs font-medium text-stone-300">聯絡電話</label>
+                        <div class="inline-flex rounded-lg bg-charcoal-800 border border-white/15 p-0.5 text-[11px]">
+                            <button type="button" id="phone-mode-tw" onclick="setPhoneMode('tw')" class="px-2.5 py-1 rounded-md bg-gold-500 text-charcoal-950 font-bold cursor-pointer transition">台灣手機</button>
+                            <button type="button" id="phone-mode-intl" onclick="setPhoneMode('intl')" class="px-2.5 py-1 rounded-md text-stone-300 hover:text-white cursor-pointer transition">國際電話</button>
+                        </div>
+                    </div>
+                    <input type="tel" id="res-phone" required inputmode="numeric" maxlength="12" pattern="^09\d{2}-\d{3}-\d{3}$" placeholder="例如：0912-345-678" aria-describedby="res-phone-error" class="w-full bg-charcoal-800 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-500">
+                    <p id="res-phone-error" class="hidden text-xs text-crimson-600 mt-1.5"></p>
+                </div>
+
+                <button type="submit" id="res-submit-btn" class="w-full bg-crimson-700 hover:bg-crimson-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-crimson-800/30 transition cursor-pointer mt-2">
+                    確認送出訂位
+                </button>
+            </form>
+
+            <!-- Confirmation View (Hidden by default) -->
+            <div id="reservation-success" class="hidden p-8 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-gold-500/20 border-2 border-gold-500 flex items-center justify-center mx-auto text-gold-400 text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h4 id="res-success-title" class="font-serif text-2xl font-bold text-white">訂位成功！</h4>
+                <p id="res-summary" class="text-sm text-stone-300 leading-relaxed bg-charcoal-800 rounded-xl p-4 border border-white/10 text-left"></p>
+                <p id="res-success-note" class="text-xs text-stone-400">我們已收到您的預約，期待您的光臨。</p>
+                <button id="res-done-btn" onclick="closeReservationModal()" class="w-full bg-gold-gradient text-charcoal-950 font-bold py-3 rounded-xl cursor-pointer">
+                    完成
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Menu Data with explicit Brand Tags
+        const menuItems = [
+            {
+                id: 1,
+                category: 'hotpot',
+                brandName: '荖子鍋',
+                name: '秘製四川麻辣鍋',
+                desc: '嚴選大紅袍花椒與數十種漢方辛香料慢火煸炒，麻而不燥、香辣溫潤。',
+                price: 'NT$ 380',
+                tag: '荖子鍋限定',
+                tagColor: 'bg-crimson-700 text-white',
+                img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                category: 'hotpot',
+                brandName: '荖子鍋',
+                name: '老火慢熬白湯鍋',
+                desc: '以大骨與老母雞細火熬煮8小時，湯色乳白濃郁，入口甘醇回香。',
+                price: 'NT$ 340',
+                tag: '荖子鍋限定',
+                tagColor: 'bg-crimson-700 text-white',
+                img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                category: 'hotpot',
+                brandName: '荖子鍋',
+                name: '極上A5和牛涮肉鍋',
+                desc: '油花如大理石般細緻，輕涮3秒即化於口中，搭配柴魚昆布湯底最對味。',
+                price: 'NT$ 680',
+                tag: '荖子鍋限定',
+                tagColor: 'bg-crimson-700 text-white',
+                img: 'https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                category: 'bbq',
+                brandName: '燒肉來一喀',
+                name: '炭烤美國無骨牛小排套餐',
+                desc: '厚切原塊牛小排，高溫鎖住肉汁，附越光米飯、湯品與季節小菜。',
+                price: 'NT$ 480',
+                tag: '燒肉來一喀限定',
+                tagColor: 'bg-gold-500 text-charcoal-950 font-bold',
+                img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                category: 'bbq',
+                brandName: '燒肉來一喀',
+                name: '秘醬鹽烤伊比利豬套餐',
+                desc: '選用橡樹果飼養伊比利豬梅花，烤至邊緣微焦脆口，脂香四溢不膩口。',
+                price: 'NT$ 420',
+                tag: '燒肉來一喀限定',
+                tagColor: 'bg-gold-500 text-charcoal-950 font-bold',
+                img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                category: 'bbq',
+                brandName: '燒肉來一喀',
+                name: '職人牛五花與松阪豬雙拼',
+                desc: '專為個人燒肉打造的雙享組合，反覆刷上秘傳日式燒烤醬最下飯。',
+                price: 'NT$ 360',
+                tag: '燒肉來一喀限定',
+                tagColor: 'bg-gold-500 text-charcoal-950 font-bold',
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                category: 'seafood',
+                brandName: '荖子鍋',
+                name: '綜合極鮮海味盛合',
+                desc: '包含生食級大干貝、天使紅蝦、鮮甜花枝與蛤蜊，產地新鮮直送。',
+                price: 'NT$ 290',
+                tag: '荖子鍋限定',
+                tagColor: 'bg-crimson-700 text-white',
+                img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                category: 'dessert',
+                brandName: '燒肉來一喀',
+                name: '炭焙烏梅冰沙',
+                desc: '古法煙燻烏梅與山楂慢熬，酸甜生津、冰涼解膩，燒肉最佳良伴。',
+                price: 'NT$ 80',
+                tag: '燒肉來一喀限定',
+                tagColor: 'bg-gold-500 text-charcoal-950 font-bold',
+                img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 9,
+                category: 'dessert',
+                brandName: '荖子鍋',
+                name: '黑糖黃豆粉蕨餅',
+                desc: '每日手工製作Q彈蕨餅，淋上濃郁沖繩黑糖蜜與焙炒黃豆粉，完美收尾。',
+                price: 'NT$ 95',
+                tag: '荖子鍋限定',
+                tagColor: 'bg-crimson-700 text-white',
+                img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // Exact Store Data: 荖子鍋 (25 stores) & 燒肉來一喀 (2 stores)
+        const storeData = {
+            hotpot: [
+                // 基隆市 (1)
+                { name: '基隆店（愛三路）', city: '基隆市', note: '愛三路商圈' },
+                // 台北市 (4)
+                { name: '東森北車店', city: '台北市', note: '台北車站商圈' },
+                { name: '天母店', city: '台北市', note: '士林天母商圈' },
+                { name: '內湖店', city: '台北市', note: '內湖區門市' },
+                { name: '重慶店', city: '台北市', note: '大同區重慶北路' },
+                // 新北市 (11)
+                { name: '淡水店（1號店）', city: '新北市', note: '淡水區' },
+                { name: '淡水店（2號店）', city: '新北市', note: '淡水區' },
+                { name: '新店店（1號店）', city: '新北市', note: '新店區' },
+                { name: '新店店（2號店）', city: '新北市', note: '新店區' },
+                { name: '三重店', city: '新北市', note: '三重／蘆洲區' },
+                { name: '蘆洲店', city: '新北市', note: '三重／蘆洲區' },
+                { name: '中和店（1號店）', city: '新北市', note: '中和區' },
+                { name: '中和店（2號店）', city: '新北市', note: '中和區' },
+                { name: '板橋店（1號店）', city: '新北市', note: '板橋區' },
+                { name: '板橋店（2號店）', city: '新北市', note: '板橋區' },
+                { name: '土城店', city: '新北市', note: '土城區' },
+                // 桃園市 (7)
+                { name: '內壢店', city: '桃園市', note: '中壢區・內壢' },
+                { name: '中原店', city: '桃園市', note: '中壢區・中原' },
+                { name: '中壢店', city: '桃園市', note: '中壢區' },
+                { name: '八德店', city: '桃園市', note: '八德區' },
+                { name: '楊梅店', city: '桃園市', note: '楊梅區' },
+                { name: '平鎮店', city: '桃園市', note: '平鎮區' },
+                { name: '龜山 A7 店', city: '桃園市', note: '龜山區 A7' },
+                // 新竹市 (2)
+                { name: '東區忠孝店', city: '新竹市', note: '東區忠孝路' },
+                { name: '北區湳雅店', city: '新竹市', note: '北區湳雅街' }
+            ],
+            bbq: [
+                { name: '重慶店', city: '台北市', note: '台北市・燒肉專門店' },
+                { name: '青埔店', city: '桃園市', note: '桃園市・燒肉專門店' }
+            ]
+        };
+
+        let currentStoreBrand = 'hotpot';
+        let currentCity = '全部';
+
+        // Render Menu
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+            grid.innerHTML = filtered.map(item => `
+                <div class="group bg-charcoal-800 border border-white/10 rounded-2xl overflow-hidden hover:border-gold-500/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-charcoal-700">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/242424/d4af37?text=${encodeURIComponent(item.name)}'">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded text-xs ${item.tagColor} shadow">${item.tag}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white group-hover:text-gold-400 transition-colors">${item.name}</h3>
+                                <span class="text-gold-400 font-bold text-base whitespace-nowrap">${item.price}</span>
+                            </div>
+                            <p class="text-sm text-stone-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/5 flex justify-end">
+                            <button onclick="openReservationModal('${item.brandName}')" class="text-xs text-gold-400 hover:text-gold-300 font-medium flex items-center space-x-1 cursor-pointer">
+                                <span>預約 ${item.brandName}</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenu(category) {
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === category);
+            });
+            renderMenu(category);
+        }
+
+        function filterMenuAndScroll(category) {
+            filterMenu(category);
+            const menuSection = document.getElementById('menu');
+            if (menuSection) {
+                menuSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Store Locator Functions
+        function switchStoreBrand(brand) {
+            currentStoreBrand = brand;
+            currentCity = '全部';
+            document.getElementById('tab-brand-hotpot').classList.toggle('active', brand === 'hotpot');
+            document.getElementById('tab-brand-bbq').classList.toggle('active', brand === 'bbq');
+            renderCityTabs();
+            renderStores();
+        }
+
+        function switchStoreBrandAndScroll(brand) {
+            switchStoreBrand(brand);
+            const storeSection = document.getElementById('stores');
+            if (storeSection) {
+                storeSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderCityTabs() {
+            const list = storeData[currentStoreBrand];
+            const cities = ['全部', ...new Set(list.map(s => s.city))];
+            const container = document.getElementById('city-tabs');
+            container.innerHTML = cities.map(city => {
+                const count = city === '全部' ? list.length : list.filter(s => s.city === city).length;
+                const activeClass = city === currentCity ? 'active' : '';
+                return `<button onclick="filterStoreCity('${city}')" class="city-tab ${activeClass} px-4 py-1.5 rounded-full text-xs sm:text-sm border border-white/15 bg-charcoal-900 text-stone-300 hover:border-gold-500/60 transition-all cursor-pointer">${city} (${count})</button>`;
+            }).join('');
+        }
+
+        function filterStoreCity(city) {
+            currentCity = city;
+            renderCityTabs();
+            renderStores();
+        }
+
+        function renderStores() {
+            const list = storeData[currentStoreBrand];
+            const filtered = currentCity === '全部' ? list : list.filter(s => s.city === currentCity);
+            const brandLabel = currentStoreBrand === 'hotpot' ? '荖子鍋' : '燒肉來一喀';
+            const badgeClass = currentStoreBrand === 'hotpot' 
+                ? 'bg-crimson-700/90 text-white' 
+                : 'bg-gold-500 text-charcoal-950 font-bold';
+
+            const grid = document.getElementById('store-grid');
+            grid.innerHTML = filtered.map(store => `
+                <div class="bg-charcoal-900 border border-white/10 rounded-2xl p-6 hover:border-gold-500/40 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg sm:text-xl font-bold text-white">${store.name}</h3>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded shrink-0 ${badgeClass}">${brandLabel}</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mb-4">
+                            <i class="fa-solid fa-location-dot text-gold-500 mr-1.5"></i>${store.city}・${store.note}
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 gap-2">
+                        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${brandLabel} ${store.name}`)}" target="_blank" rel="noopener noreferrer" class="text-xs text-stone-300 hover:text-gold-400 transition inline-flex items-center space-x-1">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <span>地圖導航</span>
+                        </a>
+                        <button onclick="openReservationModal('${brandLabel}', '${store.name}')" class="text-xs px-3.5 py-1.5 rounded-lg bg-gold-500/15 border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-charcoal-950 font-medium transition cursor-pointer">
+                            預約此店
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 導覽列與訂位 Modal 輔助函式
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-bars', isHidden);
+                icon.classList.toggle('fa-xmark', !isHidden);
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu) menu.classList.add('hidden');
+            if (icon) {
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            }
+        }
+
+        function updateReservationStores(preferredStore = '') {
+            const checkedBrand = document.querySelector('input[name="brand"]:checked');
+            const brand = checkedBrand ? checkedBrand.value : '荖子鍋';
+            const key = brand === '燒肉來一喀' ? 'bbq' : 'hotpot';
+            const select = document.getElementById('res-store');
+            if (!select) return;
+
+            const list = storeData[key] || [];
+            const isEn = reservationLang === 'en';
+            select.innerHTML = list.map(store => {
+                const cityLabel = isEn ? (cityEnMap[store.city] || store.city) : store.city;
+                return `<option value="${store.name}">${cityLabel} - ${store.name}</option>`;
+            }).join('');
+
+            if (preferredStore && list.some(s => s.name === preferredStore)) {
+                select.value = preferredStore;
+            }
+        }
+
+        // 線上預約訂位雙語言字典
+        let reservationLang = 'zh';
+        const cityEnMap = {
+            '基隆市': 'Keelung',
+            '台北市': 'Taipei',
+            '新北市': 'New Taipei',
+            '桃園市': 'Taoyuan',
+            '新竹市': 'Hsinchu'
+        };
+        const resI18n = {
+            zh: {
+                title: '線上預約訂位',
+                subtitle: '請先選擇品牌，系統將自動顯示對應門市清單',
+                brandLabel: '第一步：選擇品牌',
+                brandHotpot: '荖子鍋 (25間)',
+                brandBbq: '燒肉來一喀 (2間)',
+                storeLabel: '第二步：選擇門市',
+                dateLabel: '用餐日期',
+                timeLabel: '用餐時段',
+                peopleLabel: '用餐人數',
+                nameLabel: '訂位大名',
+                namePlaceholder: '例如：王小明',
+                phoneLabel: '聯絡電話',
+                phoneTw: '台灣手機',
+                phoneIntl: '國際電話',
+                phoneTwPlaceholder: '例如：0912-345-678',
+                phoneIntlPlaceholder: '例如：+81-90-1234-5678',
+                submit: '確認送出訂位',
+                successTitle: '訂位成功！',
+                successNote: '我們已收到您的預約，期待您的光臨。',
+                done: '完成',
+                summaryBrand: '預約品牌：',
+                summaryStore: '預約門市：',
+                summaryDateTime: '日期時間：',
+                summaryPeople: '用餐人數：',
+                summaryGuest: '訂位人：',
+                brandHotpotVal: '荖子鍋',
+                brandBbqVal: '燒肉來一喀',
+                errTwFormat: '請輸入有效的台灣手機號碼（09XX-XXX-XXX）',
+                errTwRepeat: '請勿輸入重複數字的假號碼',
+                errTwFake: '請輸入真實可聯絡的手機號碼',
+                errTwSeq: '請勿輸入連續數字的假號碼',
+                errIntlPrefix: '其他國家請以「+國碼」開頭輸入國際電話（例如：+81-90-1234-5678）',
+                errIntlTw: '台灣號碼請切換至「台灣手機」並輸入 09XX-XXX-XXX',
+                errIntlFormat: '請輸入有效的國際電話（+國碼與 7～15 位數字）',
+                errIntlFake: '請勿輸入明顯亂填的測試號碼',
+                errIntlChars: '國際電話僅可輸入 +、數字、- 與空白',
+                errTwDigits: '台灣手機只能輸入數字（09XX-XXX-XXX）',
+                errTwStart: '台灣手機必須以 09 開頭'
+            },
+            en: {
+                title: 'Online Reservation',
+                subtitle: 'Select a brand first to view its matching branches.',
+                brandLabel: 'Step 1: Select Brand',
+                brandHotpot: 'LZPOT (25 stores)',
+                brandBbq: 'Yakiniku Laiyi (2)',
+                storeLabel: 'Step 2: Select Branch',
+                dateLabel: 'Date',
+                timeLabel: 'Time',
+                peopleLabel: 'Guests',
+                nameLabel: 'Full Name',
+                namePlaceholder: 'e.g., Alex Chen',
+                phoneLabel: 'Phone Number',
+                phoneTw: 'TW Mobile',
+                phoneIntl: 'International',
+                phoneTwPlaceholder: 'e.g., 0912-345-678',
+                phoneIntlPlaceholder: 'e.g., +81-90-1234-5678',
+                submit: 'Confirm Reservation',
+                successTitle: 'Reservation Confirmed!',
+                successNote: 'We have received your booking and look forward to serving you.',
+                done: 'Done',
+                summaryBrand: 'Brand: ',
+                summaryStore: 'Branch: ',
+                summaryDateTime: 'Date & Time: ',
+                summaryPeople: 'Guests: ',
+                summaryGuest: 'Guest: ',
+                brandHotpotVal: 'LZPOT Hotpot',
+                brandBbqVal: 'Yakiniku Laiyi',
+                errTwFormat: 'Please enter a valid Taiwan mobile number (09XX-XXX-XXX).',
+                errTwRepeat: 'Repeated-digit placeholder numbers are not allowed.',
+                errTwFake: 'Please enter a valid, reachable mobile number.',
+                errTwSeq: 'Sequential placeholder numbers are not allowed.',
+                errIntlPrefix: 'For international numbers, start with + country code (e.g., +81-90-1234-5678).',
+                errIntlTw: 'For Taiwan numbers, switch to TW Mobile (09XX-XXX-XXX).',
+                errIntlFormat: 'Please enter a valid international number (+code & 7-15 digits).',
+                errIntlFake: 'Invalid test numbers are not allowed.',
+                errIntlChars: 'International numbers only allow +, digits, -, and spaces.',
+                errTwDigits: 'Taiwan mobile numbers only allow digits (09XX-XXX-XXX).',
+                errTwStart: 'Taiwan mobile numbers must start with 09.'
+            }
+        };
+
+        function setReservationLang(lang) {
+            reservationLang = lang === 'en' ? 'en' : 'zh';
+            const t = resI18n[reservationLang];
+            const zhBtn = document.getElementById('res-lang-zh');
+            const enBtn = document.getElementById('res-lang-en');
+
+            if (zhBtn && enBtn) {
+                const activeCls = 'px-2 py-1 rounded-md bg-gold-500 text-charcoal-950 font-bold cursor-pointer transition';
+                const inactiveCls = 'px-2 py-1 rounded-md text-stone-300 hover:text-white cursor-pointer transition';
+                zhBtn.className = reservationLang === 'zh' ? activeCls : inactiveCls;
+                enBtn.className = reservationLang === 'en' ? activeCls : inactiveCls;
+            }
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+            setText('res-modal-title', t.title);
+            setText('res-modal-subtitle', t.subtitle);
+            setText('res-label-brand', t.brandLabel);
+            setText('res-brand-hotpot', t.brandHotpot);
+            setText('res-brand-bbq', t.brandBbq);
+            setText('res-label-store', t.storeLabel);
+            setText('res-label-date', t.dateLabel);
+            setText('res-label-time', t.timeLabel);
+            setText('res-label-people', t.peopleLabel);
+            setText('res-label-name', t.nameLabel);
+            setText('res-label-phone', t.phoneLabel);
+            setText('phone-mode-tw', t.phoneTw);
+            setText('phone-mode-intl', t.phoneIntl);
+            setText('res-submit-btn', t.submit);
+            setText('res-success-title', t.successTitle);
+            setText('res-success-note', t.successNote);
+            setText('res-done-btn', t.done);
+
+            const nameInput = document.getElementById('res-name');
+            if (nameInput) nameInput.placeholder = t.namePlaceholder;
+
+            document.querySelectorAll('#res-people option').forEach(opt => {
+                const label = reservationLang === 'en' ? opt.dataset.en : opt.dataset.zh;
+                if (label) opt.textContent = label;
+            });
+
+            const currentStore = document.getElementById('res-store')?.value || '';
+            updateReservationStores(currentStore);
+
+            const phoneInput = document.getElementById('res-phone');
+            if (phoneInput) {
+                phoneInput.placeholder = phoneInputMode === 'intl' ? t.phoneIntlPlaceholder : t.phoneTwPlaceholder;
+            }
+        }
+
+        function openReservationModal(brand = '荖子鍋', storeName = '') {
+            const modal = document.getElementById('reservation-modal');
+            const form = document.getElementById('reservation-form');
+            const success = document.getElementById('reservation-success');
+            const dateInput = document.getElementById('res-date');
+
+            if (dateInput && !dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+
+            const radio = document.querySelector(`input[name="brand"][value="${brand}"]`) || document.querySelector('input[name="brand"]');
+            if (radio) radio.checked = true;
+            setReservationLang(reservationLang);
+            updateReservationStores(storeName);
+
+            setPhoneMode('tw');
+            const phoneInput = document.getElementById('res-phone');
+            if (phoneInput) phoneInput.value = '';
+            setPhoneError('');
+
+            if (form) form.classList.remove('hidden');
+            if (success) success.classList.add('hidden');
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeReservationModal() {
+            const modal = document.getElementById('reservation-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 手機／國際電話格式化與防亂填驗證
+        let phoneInputMode = 'tw';
+
+        function setPhoneMode(mode) {
+            phoneInputMode = mode;
+            const twBtn = document.getElementById('phone-mode-tw');
+            const intlBtn = document.getElementById('phone-mode-intl');
+            const input = document.getElementById('res-phone');
+            const t = resI18n[reservationLang] || resI18n.zh;
+
+            if (twBtn && intlBtn) {
+                if (mode === 'tw') {
+                    twBtn.className = 'px-2.5 py-1 rounded-md bg-gold-500 text-charcoal-950 font-bold cursor-pointer transition';
+                    intlBtn.className = 'px-2.5 py-1 rounded-md text-stone-300 hover:text-white cursor-pointer transition';
+                } else {
+                    intlBtn.className = 'px-2.5 py-1 rounded-md bg-gold-500 text-charcoal-950 font-bold cursor-pointer transition';
+                    twBtn.className = 'px-2.5 py-1 rounded-md text-stone-300 hover:text-white cursor-pointer transition';
+                }
+            }
+
+            if (input) {
+                if (mode === 'tw') {
+                    input.inputMode = 'numeric';
+                    input.maxLength = 12;
+                    input.pattern = '^09\\d{2}-\\d{3}-\\d{3}$';
+                    input.placeholder = t.phoneTwPlaceholder;
+                    input.value = formatMobilePhoneInput(input.value);
+                } else {
+                    input.inputMode = 'tel';
+                    input.maxLength = 20;
+                    input.removeAttribute('pattern');
+                    input.placeholder = t.phoneIntlPlaceholder;
+                    input.value = formatIntlPhoneInput(input.value);
+                }
+                setPhoneError('');
+            }
+        }
+
+        function formatMobilePhoneInput(raw) {
+            const digits = raw.replace(/\D/g, '').slice(0, 10);
+            if (digits.length <= 4) return digits;
+            if (digits.length <= 7) return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+            return `${digits.slice(0, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`;
+        }
+
+        function formatIntlPhoneInput(raw) {
+            let cleaned = raw.replace(/[^\d+\-\s]/g, '');
+            if (!cleaned) return '';
+            if (!cleaned.startsWith('+')) {
+                const digitsOnly = cleaned.replace(/\D/g, '');
+                if (!digitsOnly) return '';
+                if (digitsOnly.startsWith('886')) {
+                    cleaned = '+' + digitsOnly;
+                } else if (digitsOnly.startsWith('00')) {
+                    cleaned = '+' + digitsOnly.slice(2);
+                } else {
+                    cleaned = '+' + digitsOnly;
+                }
+            }
+            // 只保留開頭一個 +
+            cleaned = '+' + cleaned.slice(1).replace(/\+/g, '');
+            // 壓縮多餘分隔符號並限制總長度
+            cleaned = cleaned.replace(/[\-\s]{2,}/g, '-').slice(0, 20);
+            return cleaned;
+        }
+
+        function setPhoneError(message = '') {
+            const input = document.getElementById('res-phone');
+            const errorEl = document.getElementById('res-phone-error');
+            if (!input || !errorEl) return;
+            if (message) {
+                errorEl.textContent = message;
+                errorEl.classList.remove('hidden');
+                input.classList.remove('border-white/15');
+                input.classList.add('border-crimson-600');
+            } else {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+                input.classList.remove('border-crimson-600');
+                input.classList.add('border-white/15');
+            }
+        }
+
+        function validateMobilePhone(value) {
+            const t = resI18n[reservationLang] || resI18n.zh;
+            const formatted = formatMobilePhoneInput(value);
+            const digits = formatted.replace(/\D/g, '');
+            if (!/^09\d{8}$/.test(digits)) {
+                return t.errTwFormat;
+            }
+            // 阻擋明顯亂填：全同號、常見假號、順逆連號
+            if (/^(\d)\1{9}$/.test(digits)) {
+                return t.errTwRepeat;
+            }
+            if (digits === '0912345678' || digits === '0900000000' || digits === '0987654321') {
+                return t.errTwFake;
+            }
+            const tail = digits.slice(2);
+            const isAscending = '0123456789'.includes(tail);
+            const isDescending = '9876543210'.includes(tail);
+            if (isAscending || isDescending) {
+                return t.errTwSeq;
+            }
+            return '';
+        }
+
+        function validateIntlPhone(value) {
+            const t = resI18n[reservationLang] || resI18n.zh;
+            const formatted = formatIntlPhoneInput(value);
+            if (!formatted.startsWith('+')) {
+                return t.errIntlPrefix;
+            }
+            const digits = formatted.slice(1).replace(/\D/g, '');
+            if (digits.startsWith('886')) {
+                return t.errIntlTw;
+            }
+            if (!/^[1-9]\d{6,14}$/.test(digits)) {
+                return t.errIntlFormat;
+            }
+            if (/^(\d)\1+$/.test(digits) || digits === '123456789' || digits === '1234567890') {
+                return t.errIntlFake;
+            }
+            return '';
+        }
+
+        function handleReservationSubmit(e) {
+            e.preventDefault();
+            const t = resI18n[reservationLang] || resI18n.zh;
+            const brandRaw = document.querySelector('input[name="brand"]:checked').value;
+            const brand = reservationLang === 'en'
+                ? (brandRaw === '燒肉來一喀' ? t.brandBbqVal : t.brandHotpotVal)
+                : brandRaw;
+            const store = document.getElementById('res-store').value;
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const peopleOpt = document.getElementById('res-people').selectedOptions[0];
+            const people = peopleOpt
+                ? (reservationLang === 'en' ? (peopleOpt.dataset.en || peopleOpt.value) : (peopleOpt.dataset.zh || peopleOpt.value))
+                : document.getElementById('res-people').value;
+            const name = document.getElementById('res-name').value;
+            const phoneInput = document.getElementById('res-phone');
+
+            const isIntl = phoneInputMode === 'intl' || phoneInput.value.trim().startsWith('+');
+            const phone = isIntl
+                ? formatIntlPhoneInput(phoneInput.value)
+                : formatMobilePhoneInput(phoneInput.value);
+            phoneInput.value = phone;
+
+            const phoneError = isIntl ? validateIntlPhone(phone) : validateMobilePhone(phone);
+            if (phoneError) {
+                setPhoneError(phoneError);
+                phoneInput.focus();
+                return;
+            }
+            setPhoneError('');
+
+            document.getElementById('res-summary').innerHTML = `
+                <div class="space-y-1.5">
+                    <div><span class="text-gold-400 font-medium">${t.summaryBrand}</span>${brand}</div>
+                    <div><span class="text-gold-400 font-medium">${t.summaryStore}</span>${store}</div>
+                    <div><span class="text-gold-400 font-medium">${t.summaryDateTime}</span>${date} ${time}</div>
+                    <div><span class="text-gold-400 font-medium">${t.summaryPeople}</span>${people}</div>
+                    <div><span class="text-gold-400 font-medium">${t.summaryGuest}</span>${name} (${phone})</div>
+                </div>
+            `;
+            document.getElementById('reservation-form').classList.add('hidden');
+            document.getElementById('reservation-success').classList.remove('hidden');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            renderCityTabs();
+            renderStores();
+            updateReservationStores();
+
+            const phoneInput = document.getElementById('res-phone');
+            if (phoneInput) {
+                phoneInput.addEventListener('keydown', (e) => {
+                    const t = resI18n[reservationLang] || resI18n.zh;
+                    if (e.ctrlKey || e.metaKey || e.altKey) return;
+                    const allowedKeys = ['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+                    if (allowedKeys.includes(e.key)) return;
+                    if (phoneInputMode === 'intl') {
+                        if (!/^[\d+\-\s]$/.test(e.key)) {
+                            e.preventDefault();
+                            setPhoneError(t.errIntlChars);
+                        }
+                        return;
+                    }
+                    if (!/^\d$/.test(e.key)) {
+                        e.preventDefault();
+                        setPhoneError(t.errTwDigits);
+                    }
+                });
+
+                phoneInput.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
+                    if (phoneInputMode === 'intl' || pasted.trim().startsWith('+')) {
+                        setPhoneMode('intl');
+                        const formatted = formatIntlPhoneInput(pasted);
+                        phoneInput.value = formatted;
+                        setPhoneError(validateIntlPhone(formatted));
+                    } else {
+                        const formatted = formatMobilePhoneInput(pasted);
+                        phoneInput.value = formatted;
+                        setPhoneError(validateMobilePhone(formatted));
+                    }
+                });
+
+                phoneInput.addEventListener('input', () => {
+                    const t = resI18n[reservationLang] || resI18n.zh;
+                    const raw = phoneInput.value;
+                    if (!raw.trim()) {
+                        setPhoneError('');
+                        return;
+                    }
+                    if (phoneInputMode === 'intl' || raw.trim().startsWith('+')) {
+                        if (phoneInputMode !== 'intl') setPhoneMode('intl');
+                        const formatted = formatIntlPhoneInput(raw);
+                        phoneInput.value = formatted;
+                        const digits = formatted.slice(1).replace(/\D/g, '');
+                        if (digits.startsWith('886')) {
+                            setPhoneError(t.errIntlTw);
+                        } else if (digits.length >= 7) {
+                            setPhoneError(validateIntlPhone(formatted));
+                        } else {
+                            setPhoneError('');
+                        }
+                        return;
+                    }
+
+                    const formatted = formatMobilePhoneInput(raw);
+                    phoneInput.value = formatted;
+                    const digits = formatted.replace(/\D/g, '');
+                    if (digits.length >= 2 && !digits.startsWith('09')) {
+                        setPhoneError(t.errTwStart);
+                    } else if (digits.length === 10) {
+                        setPhoneError(validateMobilePhone(formatted));
+                    } else {
+                        setPhoneError('');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
